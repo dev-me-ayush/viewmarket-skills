@@ -1,0 +1,36 @@
+{
+  "repository": "dev-me-ayush/viewmarket-skills",
+  "branch": "main",
+  "skills": [
+    {
+      "slug": "stock-scanner",
+      "name": "Stock Scanner",
+      "domain": "Equities & Screening",
+      "version": "1.0.0",
+      "description": "Screen equities by momentum, relative volume, valuation multiples, and key technical levels into a structured, risk-flagged watchlist.",
+      "tags": ["equities", "screening", "momentum", "watchlist"],
+      "path": "skills/stock-scanner/SKILL.md",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "slug": "portfolio-risk-auditor",
+      "name": "Portfolio Risk Auditor",
+      "domain": "Portfolio & Risk",
+      "version": "1.0.0",
+      "description": "Audit a portfolio's position concentration, sector exposure, correlation clusters, and drawdown sensitivity with concrete rebalancing options.",
+      "tags": ["portfolio", "risk", "allocation", "rebalancing"],
+      "path": "skills/portfolio-risk-auditor/SKILL.md",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "slug": "earnings-brief-analyst",
+      "name": "Earnings Brief Analyst",
+      "domain": "Fundamental Research",
+      "version": "1.0.0",
+      "description": "Distill quarterly earnings releases, guidance deltas, margin trajectory, and management commentary into a concise decision brief.",
+      "tags": ["earnings", "fundamentals", "guidance", "research"],
+      "path": "skills/earnings-brief-analyst/SKILL.md",
+      "updatedAt": "2026-12-11"
+    }
+  ]
+}
