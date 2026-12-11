@@ -2,7 +2,7 @@
 name: forecast-calibration-analyst
 description: "Forecast Calibration Analyst: how good are the probabilities. Covers Brier-score style tracking of market and model probabilities over time. Delivers a calibration report with bias adjustments and updating rules."
 domain: Prediction Markets
-tags: prediction-markets, calibration, analyst
+tags: prediction-markets, forecast, calibration, analyst
 ---
 
 # Forecast Calibration Analyst
@@ -18,23 +18,35 @@ that previously existed for this job into one workflow:
 - Base-rate anchoring for elections, policy, and macro contracts.
 - Known biases: favorite-longshot, recency, and liquidity premiums.
 - Updating rules when polls, data, or inside information arrive.
+- Resolution-source and dispute-process terms quoted before trading.
+- Correlated-contract exposure aggregated by theme, not per contract.
+
+## Example Request
+
+> "How good are the probabilities."
+
+Expected deliverable: a calibration report with bias adjustments and updating rules.
 
 ## Inputs Required
 
-- The decision to be made, the horizon, and the instrument universe.
-- Point-in-time data with source and as-of timestamp (state the cutoff explicitly).
-- Current positions, constraints, and risk limits when they exist.
-- The user's stated assumptions; never invent live prices, fills, or fundamentals.
+- Contract specifications and resolution criteria from the venue.
+- Order-book depth, spreads, and fees at intended size.
+- Base rates and comparable forecast track records.
+- Evidence for: Brier-score style tracking of market and model probabilities over time.
+- Evidence for: base-rate anchoring for elections, policy, and macro contracts.
+- Current positions, constraints, and risk limits when they exist; never invent live prices, fills, or fundamentals.
 
 ## Workflow
 
 1. Confirm the question, horizon, and decision this skill supports. List missing inputs instead of assuming them (Prediction Markets).
-2. Brier-score style tracking of market and model probabilities over time. Record the evidence, the implication, and what would change the conclusion.
-3. Base-rate anchoring for elections, policy, and macro contracts. Record the evidence, the implication, and what would change the conclusion.
-4. Known biases: favorite-longshot, recency, and liquidity premiums. Record the evidence, the implication, and what would change the conclusion.
-5. Updating rules when polls, data, or inside information arrive. Record the evidence, the implication, and what would change the conclusion.
-6. Cross-check the result against prices treated as probabilities without liquidity checks and resolution rules read after taking the position before presenting it.
-7. Deliver: a calibration report with bias adjustments and updating rules. Flag stale data, assumptions, and unresolved gaps explicitly.
+2. Brier-score style tracking of market and model probabilities over time.
+3. Base-rate anchoring for elections, policy, and macro contracts.
+4. Known biases: favorite-longshot, recency, and liquidity premiums.
+5. Updating rules when polls, data, or inside information arrive.
+6. Resolution-source and dispute-process terms quoted before trading.
+7. Correlated-contract exposure aggregated by theme, not per contract.
+8. Cross-check the result against prices treated as probabilities without liquidity checks and resolution rules read after taking the position before presenting it. Record the evidence, the implication, and what would change the conclusion.
+9. Deliver: a calibration report with bias adjustments and updating rules. Flag stale data, assumptions, and unresolved gaps explicitly.
 
 ## Decision Rules
 
@@ -46,24 +58,27 @@ that previously existed for this job into one workflow:
 
 ## Output Format
 
-A calibration report with bias adjustments and updating rules. Include the
-inputs, data cutoff, key evidence, and unresolved gaps in every deliverable.
+A calibration report with bias adjustments and updating rules. Include the inputs, data cutoff, key evidence, and
+unresolved gaps in every deliverable.
 
 ## Quality Checks
 
-- Recompute the headline result from a second angle (different window, source, or method).
-- Confirm units, currencies, adjustment methods, and timezones before presenting numbers.
+- Recompute expected value net of fees and realistic slippage.
+- Compare market prices with base-rate frequencies for similar events.
+- Verify settlement currency and platform withdrawal behavior.
+- Paper-trade the workflow before live capital.
 - Separate observed data, model output, and assumptions in the text.
 - If a required input is unavailable, say so and downgrade the conclusion instead of guessing.
 
 ## Failure Modes
 
-- Acting on a signal whose data window has already expired.
-- Treating a regime-specific pattern as universal.
-- Confusing a hedged, net, or adjusted figure with the gross number being quoted.
+- Thin-book prices treated as probabilities.
+- Resolution ambiguity discovered after position entry.
+- Thematic concentration disguised as many small contracts.
 
 ## Guardrails
 
 - This is research and decision support, not personalized investment advice.
 - Respect liquidity, position limits, borrow availability, and stated risk budgets.
 - For leveraged or binary outcomes, size for the adverse case first.
+- Cap size by theme and by model uncertainty, and read resolution rules first.

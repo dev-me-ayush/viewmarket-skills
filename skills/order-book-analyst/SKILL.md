@@ -2,7 +2,7 @@
 name: order-book-analyst
 description: "Order Book and Liquidity Analyst: reading depth and queue dynamics. Covers depth imbalance, spread, and queue-position signals with decay handling. Delivers a liquidity read with usable-depth estimates and caution flags."
 domain: Execution & Market Microstructure
-tags: execution-and-market-microstructure, book, analyst
+tags: execution-and-market-microstructure, order, book, analyst
 ---
 
 # Order Book and Liquidity Analyst
@@ -18,23 +18,35 @@ that previously existed for this job into one workflow:
 - Spoofing/layering awareness: treat displayed size as provisional.
 - Liquidity withdrawal patterns around news and opens.
 - Usable-depth estimation for realistic order sizing.
+- An explicit urgency statement: how fast the idea decays versus execution cost.
+- Post-trade TCA loop feeding the next order's schedule.
+
+## Example Request
+
+> "Reading depth and queue dynamics."
+
+Expected deliverable: a liquidity read with usable-depth estimates and caution flags.
 
 ## Inputs Required
 
-- The decision to be made, the horizon, and the instrument universe.
-- Point-in-time data with source and as-of timestamp (state the cutoff explicitly).
-- Current positions, constraints, and risk limits when they exist.
-- The user's stated assumptions; never invent live prices, fills, or fundamentals.
+- Order size versus ADV, spread, and depth at the intended venues.
+- Event calendar overlapping the execution window.
+- Benchmark definition (arrival, VWAP, close) fixed before trading.
+- Evidence for: depth imbalance, spread, and queue-position signals with decay handling.
+- Evidence for: spoofing/layering awareness: treat displayed size as provisional.
+- Current positions, constraints, and risk limits when they exist; never invent live prices, fills, or fundamentals.
 
 ## Workflow
 
 1. Confirm the question, horizon, and decision this skill supports. List missing inputs instead of assuming them (Execution & Market Microstructure).
-2. Depth imbalance, spread, and queue-position signals with decay handling. Record the evidence, the implication, and what would change the conclusion.
-3. Spoofing/layering awareness: treat displayed size as provisional. Record the evidence, the implication, and what would change the conclusion.
-4. Liquidity withdrawal patterns around news and opens. Record the evidence, the implication, and what would change the conclusion.
-5. Usable-depth estimation for realistic order sizing. Record the evidence, the implication, and what would change the conclusion.
-6. Cross-check the result against participation rates that move the price being chased and arrival-price benchmarks gamed by order slicing before presenting it.
-7. Deliver: a liquidity read with usable-depth estimates and caution flags. Flag stale data, assumptions, and unresolved gaps explicitly.
+2. Depth imbalance, spread, and queue-position signals with decay handling.
+3. Spoofing/layering awareness: treat displayed size as provisional.
+4. Liquidity withdrawal patterns around news and opens.
+5. Usable-depth estimation for realistic order sizing.
+6. An explicit urgency statement: how fast the idea decays versus execution cost.
+7. Post-trade TCA loop feeding the next order's schedule.
+8. Cross-check the result against participation rates that move the price being chased and arrival-price benchmarks gamed by order slicing before presenting it. Record the evidence, the implication, and what would change the conclusion.
+9. Deliver: a liquidity read with usable-depth estimates and caution flags. Flag stale data, assumptions, and unresolved gaps explicitly.
 
 ## Decision Rules
 
@@ -46,24 +58,27 @@ that previously existed for this job into one workflow:
 
 ## Output Format
 
-A liquidity read with usable-depth estimates and caution flags. Include the
-inputs, data cutoff, key evidence, and unresolved gaps in every deliverable.
+A liquidity read with usable-depth estimates and caution flags. Include the inputs, data cutoff, key evidence, and
+unresolved gaps in every deliverable.
 
 ## Quality Checks
 
-- Recompute the headline result from a second angle (different window, source, or method).
-- Confirm units, currencies, adjustment methods, and timezones before presenting numbers.
+- Estimate impact at the planned participation rate before sending.
+- Confirm auction cutoff times and imbalance publication for the venue.
+- Review markouts by venue and order type after fills.
+- Verify clock synchronization across signal and execution paths.
 - Separate observed data, model output, and assumptions in the text.
 - If a required input is unavailable, say so and downgrade the conclusion instead of guessing.
 
 ## Failure Modes
 
-- Acting on a signal whose data window has already expired.
-- Treating a regime-specific pattern as universal.
-- Confusing a hedged, net, or adjusted figure with the gross number being quoted.
+- Participation caps that guarantee missing the close.
+- Dark-pool fills assumed benign while leaking information.
+- TCA benchmarks chosen after the fact to flatter performance.
 
 ## Guardrails
 
 - This is research and decision support, not personalized investment advice.
 - Respect liquidity, position limits, borrow availability, and stated risk budgets.
 - For leveraged or binary outcomes, size for the adverse case first.
+- Define the benchmark and completion rule before the first child order.

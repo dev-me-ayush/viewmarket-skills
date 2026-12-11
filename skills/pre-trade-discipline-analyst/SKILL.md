@@ -2,7 +2,7 @@
 name: pre-trade-discipline-analyst
 description: "Pre-Trade Checklist and Plan Discipline Analyst: no checklist, no trade. Covers checklist covering thesis, catalyst, levels, size, stops, and event risk. Delivers a gated pre-trade checklist with exception log."
 domain: Trading Psychology & Performance
-tags: trading-psychology-and-performance, discipline, analyst
+tags: trading-psychology-and-performance, pre, trade, discipline, analyst
 ---
 
 # Pre-Trade Checklist and Plan Discipline Analyst
@@ -18,23 +18,35 @@ that previously existed for this job into one workflow:
 - Exception logging: every skipped item recorded with a reason.
 - Plan-versus-execution variance measured weekly.
 - Checklist pruning so rule fatigue does not hollow it out.
+- Objective numeric triggers for every behavior rule (counts, sizes, streaks).
+- A weekly review ritual with a fixed agenda and written output.
+
+## Example Request
+
+> "No checklist, no trade."
+
+Expected deliverable: a gated pre-trade checklist with exception log.
 
 ## Inputs Required
 
-- The decision to be made, the horizon, and the instrument universe.
-- Point-in-time data with source and as-of timestamp (state the cutoff explicitly).
-- Current positions, constraints, and risk limits when they exist.
-- The user's stated assumptions; never invent live prices, fills, or fundamentals.
+- Complete trade journal with pre-trade plans, not outcomes alone.
+- Fill and size history reconciled to the journal.
+- The written trading plan and risk rules currently in force.
+- Evidence for: checklist covering thesis, catalyst, levels, size, stops, and event risk.
+- Evidence for: exception logging: every skipped item recorded with a reason.
+- Current positions, constraints, and risk limits when they exist; never invent live prices, fills, or fundamentals.
 
 ## Workflow
 
 1. Confirm the question, horizon, and decision this skill supports. List missing inputs instead of assuming them (Trading Psychology & Performance).
-2. Checklist covering thesis, catalyst, levels, size, stops, and event risk. Record the evidence, the implication, and what would change the conclusion.
-3. Exception logging: every skipped item recorded with a reason. Record the evidence, the implication, and what would change the conclusion.
-4. Plan-versus-execution variance measured weekly. Record the evidence, the implication, and what would change the conclusion.
-5. Checklist pruning so rule fatigue does not hollow it out. Record the evidence, the implication, and what would change the conclusion.
-6. Cross-check the result against journaling outcomes instead of decisions and rules rewritten mid-drawdown to permit revenge trades before presenting it.
-7. Deliver: a gated pre-trade checklist with exception log. Flag stale data, assumptions, and unresolved gaps explicitly.
+2. Checklist covering thesis, catalyst, levels, size, stops, and event risk.
+3. Exception logging: every skipped item recorded with a reason.
+4. Plan-versus-execution variance measured weekly.
+5. Checklist pruning so rule fatigue does not hollow it out.
+6. Objective numeric triggers for every behavior rule (counts, sizes, streaks).
+7. A weekly review ritual with a fixed agenda and written output.
+8. Cross-check the result against journaling outcomes instead of decisions and rules rewritten mid-drawdown to permit revenge trades before presenting it. Record the evidence, the implication, and what would change the conclusion.
+9. Deliver: a gated pre-trade checklist with exception log. Flag stale data, assumptions, and unresolved gaps explicitly.
 
 ## Decision Rules
 
@@ -46,24 +58,27 @@ that previously existed for this job into one workflow:
 
 ## Output Format
 
-A gated pre-trade checklist with exception log. Include the
-inputs, data cutoff, key evidence, and unresolved gaps in every deliverable.
+A gated pre-trade checklist with exception log. Include the inputs, data cutoff, key evidence, and
+unresolved gaps in every deliverable.
 
 ## Quality Checks
 
-- Recompute the headline result from a second angle (different window, source, or method).
-- Confirm units, currencies, adjustment methods, and timezones before presenting numbers.
+- Grade decisions independently of outcomes before reviewing P&L.
+- Verify journal completeness against broker fills each week.
+- Test whether a pattern survives excluding the best and worst trades.
+- Confirm countermeasures from prior reviews were actually implemented.
 - Separate observed data, model output, and assumptions in the text.
 - If a required input is unavailable, say so and downgrade the conclusion instead of guessing.
 
 ## Failure Modes
 
-- Acting on a signal whose data window has already expired.
-- Treating a regime-specific pattern as universal.
-- Confusing a hedged, net, or adjusted figure with the gross number being quoted.
+- Rules quietly rewritten during drawdowns to permit revenge trades.
+- Journaling only winners, which hides the error distribution.
+- Alert overload causing the exact missed-risk errors the routine aims to prevent.
 
 ## Guardrails
 
 - This is research and decision support, not personalized investment advice.
 - Respect liquidity, position limits, borrow availability, and stated risk budgets.
 - For leveraged or binary outcomes, size for the adverse case first.
+- Behavioral findings describe patterns in the record; they are not clinical or personalized advice.

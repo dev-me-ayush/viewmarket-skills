@@ -2,7 +2,7 @@
 name: short-interest-borrow-analyzer
 description: "Short Interest and Borrow Analyzer: assessing squeeze risk and borrow conditions. Covers short interest, days-to-cover, and utilization versus the sector. Delivers a crowding and borrow-condition report with squeeze-risk flags."
 domain: Equities & Screening
-tags: equities-and-screening, borrow, analyzer
+tags: equities-and-screening, short, interest, borrow, analyzer
 ---
 
 # Short Interest and Borrow Analyzer
@@ -18,23 +18,35 @@ that previously existed for this job into one workflow:
 - Borrow fee trend and recall risk for short candidates.
 - Crowded-long warning signs when combined with weak sponsorship.
 - Squeeze scenario framing without recommending manipulative positioning.
+- Dividend and buyback support versus dilutive issuance over the holding window.
+- Index membership, float, and passive-ownership effects on liquidity.
+
+## Example Request
+
+> "Assessing squeeze risk and borrow conditions."
+
+Expected deliverable: a crowding and borrow-condition report with squeeze-risk flags.
 
 ## Inputs Required
 
-- The decision to be made, the horizon, and the instrument universe.
-- Point-in-time data with source and as-of timestamp (state the cutoff explicitly).
-- Current positions, constraints, and risk limits when they exist.
-- The user's stated assumptions; never invent live prices, fills, or fundamentals.
+- Point-in-time constituent lists and corporate-action-adjusted prices.
+- Liquidity data: ADV, spread, and borrow availability per name.
+- Catalyst calendar (earnings, lockups, index events) for the window.
+- Evidence for: short interest, days-to-cover, and utilization versus the sector.
+- Evidence for: borrow fee trend and recall risk for short candidates.
+- Current positions, constraints, and risk limits when they exist; never invent live prices, fills, or fundamentals.
 
 ## Workflow
 
 1. Confirm the question, horizon, and decision this skill supports. List missing inputs instead of assuming them (Equities & Screening).
-2. Short interest, days-to-cover, and utilization versus the sector. Record the evidence, the implication, and what would change the conclusion.
-3. Borrow fee trend and recall risk for short candidates. Record the evidence, the implication, and what would change the conclusion.
-4. Crowded-long warning signs when combined with weak sponsorship. Record the evidence, the implication, and what would change the conclusion.
-5. Squeeze scenario framing without recommending manipulative positioning. Record the evidence, the implication, and what would change the conclusion.
-6. Cross-check the result against survivorship and lookahead bias in historical screens and stale or unadjusted prices producing false breakouts before presenting it.
-7. Deliver: a crowding and borrow-condition report with squeeze-risk flags. Flag stale data, assumptions, and unresolved gaps explicitly.
+2. Short interest, days-to-cover, and utilization versus the sector.
+3. Borrow fee trend and recall risk for short candidates.
+4. Crowded-long warning signs when combined with weak sponsorship.
+5. Squeeze scenario framing without recommending manipulative positioning.
+6. Dividend and buyback support versus dilutive issuance over the holding window.
+7. Index membership, float, and passive-ownership effects on liquidity.
+8. Cross-check the result against survivorship and lookahead bias in historical screens and stale or unadjusted prices producing false breakouts before presenting it. Record the evidence, the implication, and what would change the conclusion.
+9. Deliver: a crowding and borrow-condition report with squeeze-risk flags. Flag stale data, assumptions, and unresolved gaps explicitly.
 
 ## Decision Rules
 
@@ -46,24 +58,27 @@ that previously existed for this job into one workflow:
 
 ## Output Format
 
-A crowding and borrow-condition report with squeeze-risk flags. Include the
-inputs, data cutoff, key evidence, and unresolved gaps in every deliverable.
+A crowding and borrow-condition report with squeeze-risk flags. Include the inputs, data cutoff, key evidence, and
+unresolved gaps in every deliverable.
 
 ## Quality Checks
 
-- Recompute the headline result from a second angle (different window, source, or method).
-- Confirm units, currencies, adjustment methods, and timezones before presenting numbers.
+- Re-rank with a different lookback and confirm the leaders survive.
+- Verify adjusted prices around splits and special dividends.
+- Confirm every flagged name is actually tradable at the stated size.
+- Cross-check the shortlist against the sector-relative ranking.
 - Separate observed data, model output, and assumptions in the text.
 - If a required input is unavailable, say so and downgrade the conclusion instead of guessing.
 
 ## Failure Modes
 
-- Acting on a signal whose data window has already expired.
-- Treating a regime-specific pattern as universal.
-- Confusing a hedged, net, or adjusted figure with the gross number being quoted.
+- A screen dominated by one hot sector mistaken for stock selection.
+- Names ranked on unadjusted closes that gapped on corporate actions.
+- Earnings-week entries sized as ordinary swing trades.
 
 ## Guardrails
 
 - This is research and decision support, not personalized investment advice.
 - Respect liquidity, position limits, borrow availability, and stated risk budgets.
 - For leveraged or binary outcomes, size for the adverse case first.
+- Never present screen output as a recommendation list without the risk flags attached.

@@ -2,7 +2,7 @@
 name: perp-funding-analyst
 description: "Perpetual Futures and Funding Analyst: perpetual swap positioning and carries. Covers funding-rate level, persistence, and cash-and-carry economics after fees. Delivers a perp positioning report with carry math and cascade levels."
 domain: Crypto & Digital Assets
-tags: crypto-and-digital-assets, funding, analyst
+tags: crypto-and-digital-assets, perp, funding, analyst
 ---
 
 # Perpetual Futures and Funding Analyst
@@ -18,23 +18,35 @@ that previously existed for this job into one workflow:
 - Open-interest build-up versus price confirmation or divergence.
 - Liquidation-cascade levels from clustered leverage.
 - Venue differences in funding mechanics and mark-price sources.
+- Venue-level execution and withdrawal-status check before sizing.
+- Tax-lot and entity (spot/derivatives) treatment noted per position.
+
+## Example Request
+
+> "Perpetual swap positioning and carries."
+
+Expected deliverable: a perp positioning report with carry math and cascade levels.
 
 ## Inputs Required
 
-- The decision to be made, the horizon, and the instrument universe.
-- Point-in-time data with source and as-of timestamp (state the cutoff explicitly).
-- Current positions, constraints, and risk limits when they exist.
-- The user's stated assumptions; never invent live prices, fills, or fundamentals.
+- Multi-venue prices with funding and open interest by venue.
+- On-chain series with entity-adjustment methodology stated.
+- Token supply/unlock schedule and protocol risk disclosures.
+- Evidence for: funding-rate level, persistence, and cash-and-carry economics after fees.
+- Evidence for: open-interest build-up versus price confirmation or divergence.
+- Current positions, constraints, and risk limits when they exist; never invent live prices, fills, or fundamentals.
 
 ## Workflow
 
 1. Confirm the question, horizon, and decision this skill supports. List missing inputs instead of assuming them (Crypto & Digital Assets).
-2. Funding-rate level, persistence, and cash-and-carry economics after fees. Record the evidence, the implication, and what would change the conclusion.
-3. Open-interest build-up versus price confirmation or divergence. Record the evidence, the implication, and what would change the conclusion.
-4. Liquidation-cascade levels from clustered leverage. Record the evidence, the implication, and what would change the conclusion.
-5. Venue differences in funding mechanics and mark-price sources. Record the evidence, the implication, and what would change the conclusion.
-6. Cross-check the result against venue risk treated as zero because prices look efficient and funding and open interest read without liquidation context before presenting it.
-7. Deliver: a perp positioning report with carry math and cascade levels. Flag stale data, assumptions, and unresolved gaps explicitly.
+2. Funding-rate level, persistence, and cash-and-carry economics after fees.
+3. Open-interest build-up versus price confirmation or divergence.
+4. Liquidation-cascade levels from clustered leverage.
+5. Venue differences in funding mechanics and mark-price sources.
+6. Venue-level execution and withdrawal-status check before sizing.
+7. Tax-lot and entity (spot/derivatives) treatment noted per position.
+8. Cross-check the result against venue risk treated as zero because prices look efficient and funding and open interest read without liquidation context before presenting it. Record the evidence, the implication, and what would change the conclusion.
+9. Deliver: a perp positioning report with carry math and cascade levels. Flag stale data, assumptions, and unresolved gaps explicitly.
 
 ## Decision Rules
 
@@ -46,24 +58,27 @@ that previously existed for this job into one workflow:
 
 ## Output Format
 
-A perp positioning report with carry math and cascade levels. Include the
-inputs, data cutoff, key evidence, and unresolved gaps in every deliverable.
+A perp positioning report with carry math and cascade levels. Include the inputs, data cutoff, key evidence, and
+unresolved gaps in every deliverable.
 
 ## Quality Checks
 
-- Recompute the headline result from a second angle (different window, source, or method).
-- Confirm units, currencies, adjustment methods, and timezones before presenting numbers.
+- Cross-check prices across at least two liquid venues.
+- Separate exchange flows caused by internal custody moves from real flows.
+- Verify unlock dates and holder classes from primary schedules.
+- Confirm slippage at intended size on the actual venue/pool.
 - Separate observed data, model output, and assumptions in the text.
 - If a required input is unavailable, say so and downgrade the conclusion instead of guessing.
 
 ## Failure Modes
 
-- Acting on a signal whose data window has already expired.
-- Treating a regime-specific pattern as universal.
-- Confusing a hedged, net, or adjusted figure with the gross number being quoted.
+- Funding extremes read as direction without liquidation context.
+- Yield quoted from emissions mistaken for sustainable fees.
+- Concentrated exposure to a single failing venue or stablecoin.
 
 ## Guardrails
 
 - This is research and decision support, not personalized investment advice.
 - Respect liquidity, position limits, borrow availability, and stated risk budgets.
 - For leveraged or binary outcomes, size for the adverse case first.
+- Treat venue and issuer risk as position risk; cap exposure per venue explicitly.

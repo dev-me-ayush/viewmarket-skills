@@ -2,7 +2,7 @@
 name: information-coefficient-analyst
 description: "Information Coefficient Analyst: measuring signal quality honestly. Covers rank IC, IC decay across horizons, and breadth-adjusted expectations (IR). Delivers an IC report with decay table and realistic expectations."
 domain: Quant Research & Factor Investing
-tags: quant-research-and-factor-investing, coefficient, analyst
+tags: quant-research-and-factor-investing, information, coefficient, analyst
 ---
 
 # Information Coefficient Analyst
@@ -18,23 +18,35 @@ that previously existed for this job into one workflow:
 - IC in different regimes and sub-universes, not just pooled.
 - Turnover-adjusted IC so the signal survives its own trading costs.
 - Statistical significance with trial-count and autocorrelation awareness.
+- An explicit trial log: every variant tested, including discarded ones.
+- Live monitoring metrics (IC, turnover, crowding) with review triggers.
+
+## Example Request
+
+> "Measuring signal quality honestly."
+
+Expected deliverable: an IC report with decay table and realistic expectations.
 
 ## Inputs Required
 
-- The decision to be made, the horizon, and the instrument universe.
-- Point-in-time data with source and as-of timestamp (state the cutoff explicitly).
-- Current positions, constraints, and risk limits when they exist.
-- The user's stated assumptions; never invent live prices, fills, or fundamentals.
+- Point-in-time fundamentals and prices with survivorship handling documented.
+- Data-availability timestamps for every feature.
+- Cost, borrow, and financing assumptions per market.
+- Evidence for: rank IC, IC decay across horizons, and breadth-adjusted expectations (IR).
+- Evidence for: IC in different regimes and sub-universes, not just pooled.
+- Current positions, constraints, and risk limits when they exist; never invent live prices, fills, or fundamentals.
 
 ## Workflow
 
 1. Confirm the question, horizon, and decision this skill supports. List missing inputs instead of assuming them (Quant Research & Factor Investing).
-2. Rank IC, IC decay across horizons, and breadth-adjusted expectations (IR). Record the evidence, the implication, and what would change the conclusion.
-3. IC in different regimes and sub-universes, not just pooled. Record the evidence, the implication, and what would change the conclusion.
-4. Turnover-adjusted IC so the signal survives its own trading costs. Record the evidence, the implication, and what would change the conclusion.
-5. Statistical significance with trial-count and autocorrelation awareness. Record the evidence, the implication, and what would change the conclusion.
-6. Cross-check the result against leakage between feature construction and labels and backtest-only universes that never existed before presenting it.
-7. Deliver: an IC report with decay table and realistic expectations. Flag stale data, assumptions, and unresolved gaps explicitly.
+2. Rank IC, IC decay across horizons, and breadth-adjusted expectations (IR).
+3. IC in different regimes and sub-universes, not just pooled.
+4. Turnover-adjusted IC so the signal survives its own trading costs.
+5. Statistical significance with trial-count and autocorrelation awareness.
+6. An explicit trial log: every variant tested, including discarded ones.
+7. Live monitoring metrics (IC, turnover, crowding) with review triggers.
+8. Cross-check the result against leakage between feature construction and labels and backtest-only universes that never existed before presenting it. Record the evidence, the implication, and what would change the conclusion.
+9. Deliver: an IC report with decay table and realistic expectations. Flag stale data, assumptions, and unresolved gaps explicitly.
 
 ## Decision Rules
 
@@ -46,24 +58,27 @@ that previously existed for this job into one workflow:
 
 ## Output Format
 
-An IC report with decay table and realistic expectations. Include the
-inputs, data cutoff, key evidence, and unresolved gaps in every deliverable.
+An IC report with decay table and realistic expectations. Include the inputs, data cutoff, key evidence, and
+unresolved gaps in every deliverable.
 
 ## Quality Checks
 
-- Recompute the headline result from a second angle (different window, source, or method).
-- Confirm units, currencies, adjustment methods, and timezones before presenting numbers.
+- Audit the feature pipeline for leakage with shifted-timestamp tests.
+- Recompute IC by regime and sub-universe, not only pooled.
+- Deflate performance for the number of trials actually run.
+- Estimate capacity at intended size before calling anything scalable.
 - Separate observed data, model output, and assumptions in the text.
 - If a required input is unavailable, say so and downgrade the conclusion instead of guessing.
 
 ## Failure Modes
 
-- Acting on a signal whose data window has already expired.
-- Treating a regime-specific pattern as universal.
-- Confusing a hedged, net, or adjusted figure with the gross number being quoted.
+- Restated fundamentals leaking future revisions into history.
+- ML labels overlapping features through corporate actions.
+- Capacity claimed from mid-prices that could not absorb the size.
 
 ## Guardrails
 
 - This is research and decision support, not personalized investment advice.
 - Respect liquidity, position limits, borrow availability, and stated risk budgets.
 - For leveraged or binary outcomes, size for the adverse case first.
+- No performance claim without costs, trial count, and out-of-sample evidence.

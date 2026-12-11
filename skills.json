@@ -10,6 +10,7 @@
       "description": "Backtest Validation Suite: would this strategy survive honest testing. Covers point-in-time data, realistic costs, and tradable universes assembled first. Delivers a validation memo with net performance, robustness verdict, and go/no-go.",
       "tags": [
         "backtesting-and-strategy-validation",
+        "backtest",
         "validation",
         "suite"
       ],
@@ -74,6 +75,7 @@
       "description": "Monte Carlo and Bootstrap Analyst: path dependence and luck quantification. Covers trade-order resampling and block bootstrap preserving regime clusters. Delivers a simulation report with drawdown/luck distributions.",
       "tags": [
         "backtesting-and-strategy-validation",
+        "monte",
         "carlo",
         "analyst"
       ],
@@ -138,6 +140,8 @@
       "description": "Paper-to-Live Parity Analyst: does live match the backtest/paper record. Covers fill, latency, and slippage deltas between paper and live environments. Delivers a parity checklist with measured deltas and ramp criteria.",
       "tags": [
         "backtesting-and-strategy-validation",
+        "paper",
+        "live",
         "parity",
         "analyst"
       ],
@@ -170,6 +174,7 @@
       "description": "Performance Tearsheets and Attribution: explaining where returns actually came from. Covers return decomposition: beta, factors, selection, timing, costs, and financing. Delivers a tearsheet with attribution and drawdown anatomy.",
       "tags": [
         "backtesting-and-strategy-validation",
+        "performance",
         "attribution",
         "analyst"
       ],
@@ -202,6 +207,7 @@
       "description": "Transaction Cost and Slippage Modeler: realistic trading-cost modeling. Covers commission schedules, spreads, market impact, borrow, and financing built per venue. Delivers a cost model with breakeven-cost statement per strategy.",
       "tags": [
         "backtesting-and-strategy-validation",
+        "cost",
         "slippage",
         "modeler"
       ],
@@ -234,6 +240,7 @@
       "description": "Walk-Forward and Out-of-Sample Analyst: honest temporal validation. Covers anchored versus rolling walk-forward design matched to signal horizon. Delivers a walk-forward report with in/out-of-sample comparison.",
       "tags": [
         "backtesting-and-strategy-validation",
+        "walk",
         "forward",
         "analyst"
       ],
@@ -266,6 +273,8 @@
       "description": "Best Execution and Recordkeeping Analyst: evidence that trading was done properly. Covers best-execution review: venue quality, costs, and fill evidence retained. Delivers a recordkeeping and best-execution evidence pack.",
       "tags": [
         "compliance-tax-and-operations",
+        "best",
+        "execution",
         "recordkeeping",
         "analyst"
       ],
@@ -298,6 +307,7 @@
       "description": "Crypto Tax and Reporting Analyst: cost basis and reporting for digital assets. Covers lot accounting (FIFO/specific identification) with exchange-export reconciliation. Delivers a crypto tax workpaper set with lot ledger and open items.",
       "tags": [
         "compliance-tax-and-operations",
+        "crypto",
         "tax",
         "analyst"
       ],
@@ -330,6 +340,7 @@
       "description": "Operational Risk and Incident Playbook Analyst: when systems or brokers fail mid-trade. Covers failure-mode inventory: feed outage, broker disconnect, bad data, fat finger, runaway bot. Delivers an incident playbook with drills and contact tree.",
       "tags": [
         "compliance-tax-and-operations",
+        "operational",
         "risk",
         "analyst"
       ],
@@ -362,6 +373,7 @@
       "description": "Regulatory Reporting Analyst: filings triggered by trading activity. Covers short-position, large-holder, and derivatives reporting thresholds inventoried. Delivers a reporting calendar with threshold map and owners.",
       "tags": [
         "compliance-tax-and-operations",
+        "regulatory",
         "reporting",
         "analyst"
       ],
@@ -394,6 +406,7 @@
       "description": "Sanctions and Counterparty Screening Analyst: restricted parties and jurisdictions. Covers sanctions-list screening for counterparties, issuers, and wallets. Delivers a screening procedure with escalation and re-check cadence.",
       "tags": [
         "compliance-tax-and-operations",
+        "sanctions",
         "screening",
         "analyst"
       ],
@@ -426,6 +439,7 @@
       "description": "Trading Compliance Analyst: day-trading, position-limit, and disclosure rules. Covers pattern-day-trader counting and margin thresholds checked before orders. Delivers a compliance pre-trade checklist with limit headroom.",
       "tags": [
         "compliance-tax-and-operations",
+        "trading",
         "compliance",
         "analyst"
       ],
@@ -458,8 +472,10 @@
       "description": "Wash Sale and Tax Lot Analyst: tax-aware position management. Covers wash-sale window tracking across accounts and substantially-identical replacements. Delivers a tax-lot plan with wash-sale-safe replacement pairs.",
       "tags": [
         "compliance-tax-and-operations",
-        "lot",
-        "analyst"
+        "wash",
+        "sale",
+        "tax",
+        "lot"
       ],
       "path": "skills/wash-sale-tax-lot-analyst/SKILL.md",
       "updatedAt": "2026-12-11",
@@ -490,6 +506,8 @@
       "description": "Crypto Derivatives Risk Analyst: options, perps, and structured crypto exposure. Covers open interest, funding, and options skew as a combined positioning picture. Delivers a derivatives risk report with positioning map and limits.",
       "tags": [
         "crypto-and-digital-assets",
+        "crypto",
+        "derivatives",
         "risk",
         "analyst"
       ],
@@ -522,6 +540,7 @@
       "description": "Crypto Market Analyst: overview reads on major crypto assets. Covers trend, volatility regime, and cross-exchange price coherence for spot markets. Delivers a crypto market overview with liquidity tiers and event map.",
       "tags": [
         "crypto-and-digital-assets",
+        "crypto",
         "market",
         "analyst"
       ],
@@ -554,6 +573,8 @@
       "description": "DeFi Yield and Risk Analyst: staking, lending, and LP yield evaluation. Covers yield source decomposition: real fees versus emissions versus leverage. Delivers a yield risk memo decomposing return sources and failure modes.",
       "tags": [
         "crypto-and-digital-assets",
+        "defi",
+        "yield",
         "risk",
         "analyst"
       ],
@@ -586,6 +607,7 @@
       "description": "DEX Liquidity and Execution Analyst: routing trades on decentralized venues. Covers pool depth, fee tier, and price-impact curves for the intended size. Delivers a DEX execution plan with impact estimates and MEV controls.",
       "tags": [
         "crypto-and-digital-assets",
+        "dex",
         "liquidity",
         "analyst"
       ],
@@ -618,6 +640,8 @@
       "description": "Exchange and Counterparty Risk Analyst: choosing and monitoring crypto venues. Covers proof-of-reserves quality, custody model, and withdrawal behavior checks. Delivers a venue scorecard with exposure limits and exit triggers.",
       "tags": [
         "crypto-and-digital-assets",
+        "exchange",
+        "counterparty",
         "risk",
         "analyst"
       ],
@@ -650,6 +674,7 @@
       "description": "On-Chain Flow Analyst: exchange and wallet flow signals. Covers exchange netflows and reserve trends with entity-adjustment caveats. Delivers an on-chain flow memo separating signal from plumbing noise.",
       "tags": [
         "crypto-and-digital-assets",
+        "onchain",
         "flow",
         "analyst"
       ],
@@ -682,6 +707,7 @@
       "description": "Perpetual Futures and Funding Analyst: perpetual swap positioning and carries. Covers funding-rate level, persistence, and cash-and-carry economics after fees. Delivers a perp positioning report with carry math and cascade levels.",
       "tags": [
         "crypto-and-digital-assets",
+        "perp",
         "funding",
         "analyst"
       ],
@@ -714,6 +740,7 @@
       "description": "Stablecoin and Liquidity Analyst: stablecoin supply as a market signal. Covers aggregate and per-venue stablecoin supply growth versus risk-asset prices. Delivers a stablecoin liquidity note with depeg-risk flags.",
       "tags": [
         "crypto-and-digital-assets",
+        "stablecoin",
         "liquidity",
         "analyst"
       ],
@@ -778,6 +805,7 @@
       "description": "API Credential and Security Analyst: keys, scopes, and secrets hygiene. Covers least-privilege API scopes: read-only research keys separated from trading keys. Delivers a credential policy with rotation schedule and incident steps.",
       "tags": [
         "data-brokerage-and-account-operations",
+        "api",
         "security",
         "analyst"
       ],
@@ -810,6 +838,7 @@
       "description": "Broker API Analyst: trading through broker APIs safely. Covers order types, TIF semantics, and account constraints verified against docs, not assumed. Delivers a broker integration checklist with idempotency and error handling.",
       "tags": [
         "data-brokerage-and-account-operations",
+        "broker",
         "api",
         "analyst"
       ],
@@ -842,6 +871,7 @@
       "description": "Corporate Actions and Adjustments Analyst: splits, dividends, mergers, and spin-offs in data. Covers adjustment methodology (price versus total-return) chosen per use case. Delivers an adjustments policy with worked verification examples.",
       "tags": [
         "data-brokerage-and-account-operations",
+        "corporate",
         "actions",
         "analyst"
       ],
@@ -874,6 +904,8 @@
       "description": "Data Quality and Vendor Failover Analyst: trustworthy inputs under vendor failure. Covers completeness, timeliness, and cross-vendor tolerance checks on every load. Delivers a data-quality gate set with failover playbook.",
       "tags": [
         "data-brokerage-and-account-operations",
+        "data",
+        "quality",
         "failover",
         "analyst"
       ],
@@ -906,6 +938,7 @@
       "description": "Environment Parity Analyst: paper, sandbox, and live consistency. Covers configuration parity checks (universes, calendars, costs) across environments. Delivers an environment parity checklist and promotion gate.",
       "tags": [
         "data-brokerage-and-account-operations",
+        "environment",
         "parity",
         "analyst"
       ],
@@ -938,6 +971,8 @@
       "description": "Market Data Integration Analyst: connecting feeds to research and trading. Covers feed selection: entitlements, real-time versus delayed, and redistribution limits. Delivers an integration spec with entitlements, calendars, and freshness checks.",
       "tags": [
         "data-brokerage-and-account-operations",
+        "market",
+        "data",
         "integration",
         "analyst"
       ],
@@ -965,6 +1000,8 @@
       "description": "Multi-Account Operations Analyst: allocating across accounts fairly. Covers allocation methods (pro-rata, rotation, average price) with fairness checks. Delivers an allocation policy with fairness controls and error handling.",
       "tags": [
         "data-brokerage-and-account-operations",
+        "multi",
+        "account",
         "operations",
         "analyst"
       ],
@@ -997,6 +1034,7 @@
       "description": "Order Lifecycle and Reconciliation Analyst: order state and books-and-records integrity. Covers order-state machine handling: new, ack, partial, fill, cancel, reject. Delivers a reconciliation design with state handling and break procedures.",
       "tags": [
         "data-brokerage-and-account-operations",
+        "order",
         "reconciliation",
         "analyst"
       ],
@@ -1056,6 +1094,7 @@
       "description": "Insider and Institutional Flow Tracker: reading ownership and insider signals. Covers insider buys/sells by role, size, and clustering, separating routine sales from open-market conviction. Delivers a flow summary table distinguishing conviction signals from routine turnover.",
       "tags": [
         "equities-and-screening",
+        "insider",
         "institutional",
         "flow"
       ],
@@ -1088,6 +1127,7 @@
       "description": "Momentum Quality Screener: finding durable momentum rather than one-day spikes. Covers price momentum plus earnings-revision momentum as separate signals. Delivers a scored momentum shortlist with the signal mix shown per name.",
       "tags": [
         "equities-and-screening",
+        "momentum",
         "quality",
         "screener"
       ],
@@ -1120,6 +1160,7 @@
       "description": "Relative Strength Ranker: ranking a universe by benchmark-relative performance. Covers compute 1/3/6/12-month returns relative to sector and benchmark with point-in-time constituents. Delivers a ranked leaders/laggards table with stability and turnover notes.",
       "tags": [
         "equities-and-screening",
+        "relative",
         "strength",
         "ranker"
       ],
@@ -1152,6 +1193,7 @@
       "description": "Sector Rotation Screener: rotating exposure across sectors and industries. Covers relative strength and breadth by sector and industry group. Delivers a sector rotation dashboard with favored and avoided groups.",
       "tags": [
         "equities-and-screening",
+        "sector",
         "rotation",
         "screener"
       ],
@@ -1184,6 +1226,8 @@
       "description": "Short Interest and Borrow Analyzer: assessing squeeze risk and borrow conditions. Covers short interest, days-to-cover, and utilization versus the sector. Delivers a crowding and borrow-condition report with squeeze-risk flags.",
       "tags": [
         "equities-and-screening",
+        "short",
+        "interest",
         "borrow",
         "analyzer"
       ],
@@ -1248,6 +1292,7 @@
       "description": "Value Quality Screener: shortlisting cheap but financially sound stocks. Covers composite value across earnings, book, sales, and cash-flow multiples. Delivers a value-quality shortlist with trap-risk flags per name.",
       "tags": [
         "equities-and-screening",
+        "value",
         "quality",
         "screener"
       ],
@@ -1280,6 +1325,8 @@
       "description": "Activist and Corporate Action Event Analyst: activist campaigns, spin-offs, and special situations. Covers stake disclosure tracking, campaign milestones, and board-seat outcomes. Delivers a special-situations tracker with milestone-based playbooks.",
       "tags": [
         "event-driven-trading",
+        "activist",
+        "corporate",
         "event",
         "analyst"
       ],
@@ -1312,6 +1359,7 @@
       "description": "Earnings Event Analyst: pre-positioning and reacting to earnings. Covers preview: consensus, whisper proxies, implied move, and guidance skew. Delivers an earnings event plan covering preview, reaction, and drift.",
       "tags": [
         "event-driven-trading",
+        "earnings",
         "event",
         "analyst"
       ],
@@ -1339,6 +1387,7 @@
       "description": "Index Rebalance Analyst: inclusion/deletion and rebalance flow. Covers announcement-to-effective timeline and passive flow estimation. Delivers a rebalance playbook with flow estimates and timing rules.",
       "tags": [
         "event-driven-trading",
+        "index",
         "rebalance",
         "analyst"
       ],
@@ -1371,6 +1420,7 @@
       "description": "IPO and Lockup Analyst: IPO allocations and lockup expiries. Covers IPO skill: float, allocation behavior, and first-day price discovery risks. Delivers an IPO/lockup calendar with supply-risk grading.",
       "tags": [
         "event-driven-trading",
+        "ipo",
         "lockup",
         "analyst"
       ],
@@ -1398,6 +1448,8 @@
       "description": "Macro Event Reaction Analyst: CPI, payrolls, and policy surprises. Covers consensus distribution and surprise thresholds that actually move markets. Delivers a macro-print playbook with surprise scenarios per asset.",
       "tags": [
         "event-driven-trading",
+        "macro",
+        "event",
         "reaction",
         "analyst"
       ],
@@ -1430,6 +1482,7 @@
       "description": "Merger Arbitrage Analyst: deal spreads and break risk. Covers consideration structure (cash/stock/mix) and spread math with dividend adjustments. Delivers a deal memo with spread math, break scenarios, and hedge plan.",
       "tags": [
         "event-driven-trading",
+        "merger",
         "arbitrage",
         "analyst"
       ],
@@ -1462,6 +1515,7 @@
       "description": "Regulatory and FDA Event Analyst: binary regulatory catalysts. Covers probability assessment from precedent decisions and advisory-committee signals. Delivers a regulatory event memo with probability tree and sizing.",
       "tags": [
         "event-driven-trading",
+        "regulatory",
         "event",
         "analyst"
       ],
@@ -1494,6 +1548,7 @@
       "description": "Auction and Close Analyst: opening/closing auction mechanics. Covers imbalance publication, cutoff times, and auction-only order types. Delivers an auction playbook with cutoff checklist.",
       "tags": [
         "execution-and-market-microstructure",
+        "auction",
         "close",
         "analyst"
       ],
@@ -1526,6 +1581,7 @@
       "description": "Execution Strategy Analyst: choosing how to trade a decision. Covers VWAP/TWAP/POV schedule design with participation caps and completion rules. Delivers an execution plan per order with schedule and completion rules.",
       "tags": [
         "execution-and-market-microstructure",
+        "execution",
         "strategy",
         "analyst"
       ],
@@ -1558,6 +1614,7 @@
       "description": "Fill Quality and Latency Analyst: markouts and latency budgets. Covers post-fill markout analysis by venue, order type, and trader intent. Delivers a fill-quality report with latency budget and fixes ranked.",
       "tags": [
         "execution-and-market-microstructure",
+        "fill",
         "quality",
         "analyst"
       ],
@@ -1590,6 +1647,7 @@
       "description": "Implementation Shortfall Analyst: measuring true execution cost. Covers arrival-price shortfall decomposition: delay, impact, and opportunity cost. Delivers a TCA report with shortfall attribution and broker scorecards.",
       "tags": [
         "execution-and-market-microstructure",
+        "implementation",
         "shortfall",
         "analyst"
       ],
@@ -1622,6 +1680,7 @@
       "description": "Market Impact and Slippage Analyst: pre-trade impact estimation. Covers square-root impact calibration by ADV, volatility, and spread. Delivers an impact model with size limits and calibration history.",
       "tags": [
         "execution-and-market-microstructure",
+        "market",
         "impact",
         "analyst"
       ],
@@ -1654,6 +1713,7 @@
       "description": "Order Book and Liquidity Analyst: reading depth and queue dynamics. Covers depth imbalance, spread, and queue-position signals with decay handling. Delivers a liquidity read with usable-depth estimates and caution flags.",
       "tags": [
         "execution-and-market-microstructure",
+        "order",
         "book",
         "analyst"
       ],
@@ -1681,6 +1741,7 @@
       "description": "Smart Order Routing and Venue Analyst: routing and venue selection. Covers venue ranking by fill quality, fees/rebates, and adverse selection. Delivers a routing policy with venue scorecard and review cadence.",
       "tags": [
         "execution-and-market-microstructure",
+        "smart",
         "routing",
         "analyst"
       ],
@@ -1713,6 +1774,7 @@
       "description": "Accounting Quality and Red Flags Analyst: screening for aggressive or fragile accounting. Covers accrual anomalies, non-GAAP adjustments versus GAAP, and recurring 'one-time' items. Delivers a red-flag register with severity grades and follow-up checks.",
       "tags": [
         "fundamental-research",
+        "accounting",
         "quality",
         "analyst"
       ],
@@ -1740,6 +1802,7 @@
       "description": "Business Model Analyst: understanding how a company actually makes money. Covers revenue architecture: segments, pricing model, recurrence, and customer concentration. Delivers a business-model map with value chain, revenue mix, and key dependencies.",
       "tags": [
         "fundamental-research",
+        "business",
         "model",
         "analyst"
       ],
@@ -1772,6 +1835,7 @@
       "description": "Capital Allocation Analyst: judging how management deploys cash. Covers buyback discipline (price paid versus intrinsic range), dividends, debt, and M&A record. Delivers a capital-allocation report card with per-decision evidence.",
       "tags": [
         "fundamental-research",
+        "capital",
         "allocation",
         "analyst"
       ],
@@ -1836,6 +1900,7 @@
       "description": "Earnings Brief Analyst: analyzing an earnings report, 10-Q, or transcript. Covers headline versus consensus: revenue, EPS (GAAP and non-GAAP), YoY/QoQ growth, and whether the beat came from core operations or one-time items (buybacks, tax, FX). Delivers a sub-400-word brief with Verdict, Numbers Table, Guidance Delta, Margin and Cash Flow, and Next-Quarter Watchlist headings.",
       "tags": [
         "fundamental-research",
+        "earnings",
         "brief",
         "analyst"
       ],
@@ -1863,6 +1928,7 @@
       "description": "Financial Statement Analyst: judging earnings quality from the statements. Covers cash conversion: operating cash flow versus net income over multiple periods. Delivers an earnings-quality verdict with statement evidence and trend tables.",
       "tags": [
         "fundamental-research",
+        "financial",
         "statement",
         "analyst"
       ],
@@ -1890,6 +1956,7 @@
       "description": "Guidance and Revision Analyst: tracking guidance credibility and estimate revisions. Covers guidance accuracy history: how often management raises, meets, or cuts. Delivers a revision tracker with credibility grade and current drift.",
       "tags": [
         "fundamental-research",
+        "guidance",
         "revision",
         "analyst"
       ],
@@ -1922,6 +1989,7 @@
       "description": "Unit Economics Analyst: evaluating subscription or transaction economics. Covers CAC, LTV, and payback by cohort, including fully loaded acquisition cost. Delivers a unit-economics scorecard with cohort evidence and break-even framing.",
       "tags": [
         "fundamental-research",
+        "unit",
         "economics",
         "analyst"
       ],
@@ -1986,6 +2054,7 @@
       "description": "COT Positioning Analyst: reading commitments-of-traders extremes. Covers managed-money and commercial positioning percentiles versus history. Delivers a positioning report with percentile context and confirmation checks.",
       "tags": [
         "futures-and-commodities",
+        "cot",
         "positioning",
         "analyst"
       ],
@@ -2018,6 +2087,7 @@
       "description": "Futures Curve and Roll Analyst: contango/backwardation and curve trades. Covers term-structure shape by contract month and roll-yield contribution to returns. Delivers a curve report with roll math and spread-trade framing.",
       "tags": [
         "futures-and-commodities",
+        "futures",
         "curve",
         "analyst"
       ],
@@ -2050,6 +2120,8 @@
       "description": "Futures Execution and Margin Risk Analyst: trading futures safely through rolls and margin changes. Covers contract specs, tick values, and position-limit checks per market. Delivers an execution and margin risk checklist per contract.",
       "tags": [
         "futures-and-commodities",
+        "futures",
+        "execution",
         "risk",
         "analyst"
       ],
@@ -2082,6 +2154,8 @@
       "description": "Futures Relative Value Analyst: cross-market and inter-commodity relative value. Covers spread selection from fundamentals plus statistical stretch measures. Delivers a relative-value proposal with stretch evidence and exit logic.",
       "tags": [
         "futures-and-commodities",
+        "futures",
+        "relative",
         "value",
         "analyst"
       ],
@@ -2114,6 +2188,7 @@
       "description": "Inventory and Supply Analyst: stockpiles, draws, and balances. Covers exchange inventories, stockpile draws/builds, and days of cover. Delivers a supply-demand balance memo with swing-factor sensitivities.",
       "tags": [
         "futures-and-commodities",
+        "inventory",
         "supply",
         "analyst"
       ],
@@ -2146,6 +2221,7 @@
       "description": "Processing Spreads Analyst: crack, crush, and spark spreads. Covers margin construction from component futures with unit conversion shown. Delivers a processing-margin report with hedge ratios and risk notes.",
       "tags": [
         "futures-and-commodities",
+        "processing",
         "spreads",
         "analyst"
       ],
@@ -2178,6 +2254,8 @@
       "description": "Central Bank Event Analyst: trading around policy meetings. Covers priced-in expectations from OIS and options before the meeting. Delivers a meeting playbook with priced expectations and surprise scenarios.",
       "tags": [
         "fx-and-rates",
+        "central",
+        "bank",
         "event",
         "analyst"
       ],
@@ -2210,6 +2288,8 @@
       "description": "Cross-Currency Basis and Funding Analyst: dollar funding conditions. Covers cross-currency basis by pair and tenor as a funding-stress gauge. Delivers a funding-conditions note with tradable basis levels.",
       "tags": [
         "fx-and-rates",
+        "cross",
+        "currency",
         "basis",
         "analyst"
       ],
@@ -2301,6 +2381,7 @@
       "description": "FX Policy and Regime Analyst: currency direction from policy and external balances. Covers real rate differentials and policy-path pricing from OIS/forwards. Delivers a currency regime memo with valuation and policy triggers.",
       "tags": [
         "fx-and-rates",
+        "policy",
         "regime",
         "analyst"
       ],
@@ -2333,6 +2414,7 @@
       "description": "Rates Hedging Analyst: hedging rate risk with futures, swaps, or options. Covers DV01-matched hedge design including curve-point selection. Delivers a hedge ticket with ratios, residual risks, and maintenance rules.",
       "tags": [
         "fx-and-rates",
+        "rates",
         "hedging",
         "analyst"
       ],
@@ -2365,6 +2447,8 @@
       "description": "Yield Curve and Duration Analyst: curve position and duration decisions. Covers curve shape (2s10s, 5s30s, belly versus wings) across regimes. Delivers a curve/duration report with DV01 map and scenario losses.",
       "tags": [
         "fx-and-rates",
+        "yield",
+        "curve",
         "duration",
         "analyst"
       ],
@@ -2397,6 +2481,8 @@
       "description": "Credit and Liquidity Cycle Analyst: credit spreads and financial conditions. Covers investment-grade and high-yield spread levels versus default and issuance context. Delivers a credit-cycle memo with leading indicators and refinancing map.",
       "tags": [
         "macro-and-market-regimes",
+        "credit",
+        "liquidity",
         "cycle",
         "analyst"
       ],
@@ -2429,6 +2515,8 @@
       "description": "Dollar and Global Liquidity Analyst: dollar cycle and global funding. Covers dollar trend drivers: rate differentials, terms of trade, reserve flows. Delivers a dollar/liquidity brief with transmission channels to portfolios.",
       "tags": [
         "macro-and-market-regimes",
+        "dollar",
+        "global",
         "liquidity",
         "analyst"
       ],
@@ -2461,6 +2549,7 @@
       "description": "Geopolitical Shock Analyst: supply-chain and energy shocks. Covers exposure mapping: energy, shipping routes, critical inputs, sanctioned counterparties. Delivers a shock map with transmission channels and hedge candidates.",
       "tags": [
         "macro-and-market-regimes",
+        "geopolitical",
         "shock",
         "analyst"
       ],
@@ -2493,6 +2582,7 @@
       "description": "Growth and Inflation Regime Analyst: splitting growth from inflation signals. Covers activity nowcasts (PMI, labor, production) versus price nowcasts (CPI/PCE components). Delivers a two-axis regime read with component evidence.",
       "tags": [
         "macro-and-market-regimes",
+        "growth",
         "inflation",
         "analyst"
       ],
@@ -2520,6 +2610,7 @@
       "description": "Macro Regime Analyst: classifying the current macro regime. Covers growth/inflation quadrant from nowcasts and hard data with revision ranges. Delivers a regime classification with confirming/conflicting evidence and triggers.",
       "tags": [
         "macro-and-market-regimes",
+        "macro",
         "regime",
         "analyst"
       ],
@@ -2552,6 +2643,7 @@
       "description": "Recession Nowcast Analyst: probability of recession over the next 4-4 quarters. Covers labor-market momentum (claims, payroll breadth, temp help) as coincident truth serum. Delivers a recession probability range with signal-by-signal evidence.",
       "tags": [
         "macro-and-market-regimes",
+        "recession",
         "nowcast",
         "analyst"
       ],
@@ -2579,6 +2671,7 @@
       "description": "Volatility Regime Analyst: cross-asset volatility states. Covers equity (VIX-family) and rates (MOVE-family) vol regimes and their correlation. Delivers a vol-regime dashboard with sizing implications.",
       "tags": [
         "macro-and-market-regimes",
+        "volatility",
         "regime",
         "analyst"
       ],
@@ -2611,6 +2704,7 @@
       "description": "Alternative Data Signal Analyst: supply-chain, footfall, and satellite signals. Covers signal mapping from raw proxy to revenue line with lag calibration. Delivers an alternative-data memo with mapping, lags, and decay notes.",
       "tags": [
         "news-sentiment-and-alternative-data",
+        "alternative",
         "data",
         "analyst"
       ],
@@ -2643,8 +2737,9 @@
       "description": "Analyst Revision and Sentiment Analyst: street expectations dynamics. Covers estimate-revision breadth, target-price changes, and dispersion trends. Delivers a revision dashboard with breadth and dispersion context.",
       "tags": [
         "news-sentiment-and-alternative-data",
-        "sentiment",
-        "analyst"
+        "analyst",
+        "revision",
+        "sentiment"
       ],
       "path": "skills/analyst-revision-sentiment-analyst/SKILL.md",
       "updatedAt": "2026-12-11",
@@ -2670,6 +2765,7 @@
       "description": "Event Calendar Analyst: knowing every scheduled catalyst. Covers merged calendar: earnings, guidance, macro prints, central banks, lockups, index events. Delivers a unified catalyst calendar with impact grades.",
       "tags": [
         "news-sentiment-and-alternative-data",
+        "event",
         "calendar",
         "analyst"
       ],
@@ -2697,6 +2793,7 @@
       "description": "Filing and Earnings Call Analyst: language analysis of filings and calls. Covers 10-K/10-Q/8-K diffing for material language changes with section context. Delivers a filing/call brief with diffs, tone scores, and citations.",
       "tags": [
         "news-sentiment-and-alternative-data",
+        "filing",
         "call",
         "analyst"
       ],
@@ -2724,6 +2821,7 @@
       "description": "News and Headline Analyst: scoring news for tradable relevance. Covers relevance, novelty, and source-credibility scoring per headline. Delivers a scored news feed with event types and confidence notes.",
       "tags": [
         "news-sentiment-and-alternative-data",
+        "news",
         "headline",
         "analyst"
       ],
@@ -2751,6 +2849,8 @@
       "description": "Options Flow and Positioning Sentiment Analyst: positioning from options markets. Covers put/call ratios normalized by instrument history and contract mix. Delivers a positioning-sentiment note separating hedging flow from bets.",
       "tags": [
         "news-sentiment-and-alternative-data",
+        "options",
+        "flow",
         "sentiment",
         "analyst"
       ],
@@ -2778,6 +2878,7 @@
       "description": "Social Sentiment and Noise Filtering Analyst: social-media signals without the noise. Covers mention velocity versus baseline with bot and coordinated-campaign filtering. Delivers a filtered sentiment read with manipulation-risk flags.",
       "tags": [
         "news-sentiment-and-alternative-data",
+        "social",
         "sentiment",
         "analyst"
       ],
@@ -2810,6 +2911,7 @@
       "description": "Derivatives Leverage Risk Analyst: using futures options or leveraged structures. Covers loss under gap and margin-spike stress, not just notional exposure. Delivers a leverage risk memo with stress losses and de-lever rules.",
       "tags": [
         "options-and-derivatives",
+        "derivatives",
         "leverage",
         "analyst"
       ],
@@ -2842,6 +2944,7 @@
       "description": "Earnings Options Analyst: pricing trades around earnings. Covers implied move from the straddle versus historical earnings reactions for this name. Delivers an earnings options plan with implied-move math and scenario strikes.",
       "tags": [
         "options-and-derivatives",
+        "earnings",
         "options",
         "analyst"
       ],
@@ -2874,6 +2977,7 @@
       "description": "Greeks and Hedging Analyst: delta/gamma/vega/theta management. Covers position greeks aggregated at portfolio level, not per-trade fragments. Delivers a greeks dashboard with hedge plan and rebalance bands.",
       "tags": [
         "options-and-derivatives",
+        "greeks",
         "hedging",
         "analyst"
       ],
@@ -2901,6 +3005,7 @@
       "description": "Implied Volatility and Skew Analyst: reading the volatility surface. Covers surface shape by strike and tenor; smirk/skew steepness as tail-risk price. Delivers a surface read with rich/cheap regions and tradable implications.",
       "tags": [
         "options-and-derivatives",
+        "implied",
         "volatility",
         "analyst"
       ],
@@ -2933,6 +3038,7 @@
       "description": "Options Liquidity and Assignment Risk Analyst: checking whether an options trade can be entered and exited cleanly. Covers bid-ask width, open interest, and volume by strike as an entry filter. Delivers a liquidity and assignment checklist per candidate structure.",
       "tags": [
         "options-and-derivatives",
+        "options",
         "liquidity",
         "analyst"
       ],
@@ -2965,6 +3071,7 @@
       "description": "Options Strategy Analyzer: structuring a directional, income, or hedging options trade. Covers objective first: hedge, income, leverage, or defined-risk speculation, with payoff diagram in words. Delivers a strategy card with structure, breakevens, max loss, and adjustment rules.",
       "tags": [
         "options-and-derivatives",
+        "options",
         "strategy",
         "analyzer"
       ],
@@ -2997,6 +3104,8 @@
       "description": "Short-Dated Options and Gamma Analyst: 0DTE or very short-dated options flow. Covers dealer gamma exposure and strike walls around expiry. Delivers a short-dated risk note with gamma map and guardrails.",
       "tags": [
         "options-and-derivatives",
+        "short",
+        "dated",
         "gamma",
         "analyst"
       ],
@@ -3024,6 +3133,7 @@
       "description": "Spread and Income Strategy Analyst: vertical spreads, covered calls, or cash-secured puts. Covers width selection from expected range and breakevens, not premium greed. Delivers a spread/income playbook with sizing limits and management rules.",
       "tags": [
         "options-and-derivatives",
+        "spread",
         "income",
         "analyst"
       ],
@@ -3056,6 +3166,7 @@
       "description": "Correlation and Concentration Analyzer: finding hidden clusters in a portfolio. Covers rolling correlation clusters and effective number of bets. Delivers a cluster map with budget breaches and de-risking candidates.",
       "tags": [
         "portfolio-construction-and-risk",
+        "correlation",
         "concentration",
         "analyzer"
       ],
@@ -3083,6 +3194,7 @@
       "description": "Factor Exposure Analyzer: measuring style tilts in a portfolio. Covers value, growth, momentum, quality, size, and low-volatility loadings. Delivers a factor exposure report with unintended-bet callouts.",
       "tags": [
         "portfolio-construction-and-risk",
+        "factor",
         "exposure",
         "analyzer"
       ],
@@ -3115,6 +3227,7 @@
       "description": "Portfolio Construction Analyst: designing or redesigning an allocation. Covers goals, horizon, liabilities, and drawdown tolerance stated before any weights. Delivers a target allocation with sleeve roles, expected risk, and implementation notes.",
       "tags": [
         "portfolio-construction-and-risk",
+        "portfolio",
         "construction",
         "analyst"
       ],
@@ -3147,6 +3260,7 @@
       "description": "Portfolio Risk Auditor: a user shares holdings or asks to review portfolio risk. Covers normalize holdings into percentage weights totaling 100% including cash; group by asset class, sector, geography, and factor tilt. Delivers an executive summary (Balanced/Concentrated/Aggressive), exposure breakdown table, and top-3 rebalancing options.",
       "tags": [
         "portfolio-construction-and-risk",
+        "portfolio",
         "risk",
         "auditor"
       ],
@@ -3179,6 +3293,7 @@
       "description": "Position Sizing and Risk Budgeting Analyst: sizing positions against a risk budget. Covers volatility-targeted and risk-parity sizing methods with inputs shown. Delivers a sizing table with method, risk per position, and liquidity caps.",
       "tags": [
         "portfolio-construction-and-risk",
+        "position",
         "sizing",
         "analyst"
       ],
@@ -3243,6 +3358,7 @@
       "description": "Stress Testing and Drawdown Analyst: quantifying portfolio loss under shocks. Covers historical replay scenarios plus hypothetical rate, credit, FX, and liquidity shocks. Delivers a stress report with scenario losses, liquidity notes, and actions.",
       "tags": [
         "portfolio-construction-and-risk",
+        "stress",
         "testing",
         "analyst"
       ],
@@ -3275,6 +3391,7 @@
       "description": "Tail Hedging and Drawdown Protection Analyst: buying convexity or capping drawdown. Covers put-spread, collar, and futures-overlay hedge designs with cost in basis points. Delivers a hedge proposal with cost, payoff sketch, and operating rules.",
       "tags": [
         "portfolio-construction-and-risk",
+        "tail",
         "hedging",
         "analyst"
       ],
@@ -3307,6 +3424,8 @@
       "description": "Event Contract Pricing Analyst: valuing binary and scalar event contracts. Covers expected-value math with fees, spreads, and slippage for the intended size. Delivers a pricing memo with EV math and size limits.",
       "tags": [
         "prediction-markets",
+        "event",
+        "contract",
         "pricing",
         "analyst"
       ],
@@ -3339,6 +3458,7 @@
       "description": "Forecast Calibration Analyst: how good are the probabilities. Covers Brier-score style tracking of market and model probabilities over time. Delivers a calibration report with bias adjustments and updating rules.",
       "tags": [
         "prediction-markets",
+        "forecast",
         "calibration",
         "analyst"
       ],
@@ -3371,6 +3491,7 @@
       "description": "Prediction Market Analyst: event contracts on platforms such as Polymarket and Kalshi. Covers contract specification and resolution-source verification before any exposure. Delivers an event-contract brief with resolution terms and calibration notes.",
       "tags": [
         "prediction-markets",
+        "prediction",
         "market",
         "analyst"
       ],
@@ -3403,6 +3524,8 @@
       "description": "Prediction Market Execution and Risk Analyst: trading event contracts safely. Covers paper-trading-first workflow and phased live limits. Delivers an execution and risk checklist for event markets.",
       "tags": [
         "prediction-markets",
+        "prediction",
+        "market",
         "risk",
         "analyst"
       ],
@@ -3435,6 +3558,8 @@
       "description": "Alpha Decay and Crowding Analyst: how fast an edge dies and who else has it. Covers decay curves by horizon, liquidity bucket, and market regime. Delivers a decay/crowding report with capacity and unwind-risk notes.",
       "tags": [
         "quant-research-and-factor-investing",
+        "alpha",
+        "decay",
         "crowding",
         "analyst"
       ],
@@ -3462,6 +3587,7 @@
       "description": "Factor Construction Analyst: building and standardizing factors. Covers point-in-time definitions, winsorization, and orthogonalization choices documented. Delivers a factor specification sheet with construction audit trail.",
       "tags": [
         "quant-research-and-factor-investing",
+        "factor",
         "construction",
         "analyst"
       ],
@@ -3494,6 +3620,7 @@
       "description": "Information Coefficient Analyst: measuring signal quality honestly. Covers rank IC, IC decay across horizons, and breadth-adjusted expectations (IR). Delivers an IC report with decay table and realistic expectations.",
       "tags": [
         "quant-research-and-factor-investing",
+        "information",
         "coefficient",
         "analyst"
       ],
@@ -3526,6 +3653,7 @@
       "description": "Machine Learning for Trading Workflow Analyst: applying ML to market data without leakage. Covers label design (horizons, barriers, triple-barrier options) matched to the tradable decision. Delivers an ML workflow plan with validation design and monitoring rules.",
       "tags": [
         "quant-research-and-factor-investing",
+        "trading",
         "workflow",
         "analyst"
       ],
@@ -3558,6 +3686,7 @@
       "description": "Quant Research Suite: running an end-to-end quant research workflow. Covers hypothesis, point-in-time universe, and leakage-safe feature/label construction. Delivers a research memo from hypothesis to deployable portfolio rules.",
       "tags": [
         "quant-research-and-factor-investing",
+        "quant",
         "research",
         "suite"
       ],
@@ -3590,6 +3719,7 @@
       "description": "Quant Universe Construction Analyst: defining tradable universes. Covers eligibility rules: liquidity, price, listing age, and data-availability floors. Delivers a universe specification with membership methodology.",
       "tags": [
         "quant-research-and-factor-investing",
+        "quant",
         "universe",
         "analyst"
       ],
@@ -3617,6 +3747,7 @@
       "description": "Statistical Arbitrage and Pairs Analyst: relative-value and pairs strategies. Covers pair/spread selection from fundamentals plus statistical stability evidence. Delivers a stat-arb proposal with hedge ratios, breaks plan, and risk limits.",
       "tags": [
         "quant-research-and-factor-investing",
+        "statistical",
         "arbitrage",
         "analyst"
       ],
@@ -3644,6 +3775,7 @@
       "description": "Turnover and Capacity Analyst: can the strategy trade at size. Covers turnover measurement and buffer-zone rebalancing to cut churn. Delivers a capacity report with size limits per name and portfolio.",
       "tags": [
         "quant-research-and-factor-investing",
+        "turnover",
         "capacity",
         "analyst"
       ],
@@ -3671,6 +3803,7 @@
       "description": "Chart Pattern Analyst: evaluating flags, wedges, triangles, or reversal patterns. Covers pattern completion criteria and measured-move objectives set before entry. Delivers a pattern assessment with objective, invalidation, and reliability note.",
       "tags": [
         "technical-analysis",
+        "chart",
         "pattern",
         "analyst"
       ],
@@ -3703,6 +3836,8 @@
       "description": "Intraday Range and Gap Analyst: trading opening ranges, gaps, or intraday structure. Covers opening-range break, fade, and extension statistics by regime. Delivers an intraday plan with range rules, gap scenarios, and level references.",
       "tags": [
         "technical-analysis",
+        "intraday",
+        "range",
         "gap",
         "analyst"
       ],
@@ -3735,6 +3870,7 @@
       "description": "Momentum Indicators Analyst: interpreting RSI, MACD, stochastic, or rate-of-change signals. Covers divergence structure (price versus momentum) with confirmation rules. Delivers an oscillator panel verdict with divergences and regime caveats.",
       "tags": [
         "technical-analysis",
+        "momentum",
         "indicators",
         "analyst"
       ],
@@ -3762,6 +3898,7 @@
       "description": "Multi-Timeframe Confluence Analyst: aligning signals across timeframes. Covers higher-timeframe bias (daily/weekly) constraining lower-timeframe trades. Delivers a confluence matrix with the governing timeframe called out.",
       "tags": [
         "technical-analysis",
+        "multi",
         "timeframe",
         "analyst"
       ],
@@ -3794,6 +3931,7 @@
       "description": "Support and Resistance Analyst: identifying and grading key price levels. Covers level quality: touch count, reaction size, volume at the level, and recency. Delivers a graded level map with plans for breaks and failures.",
       "tags": [
         "technical-analysis",
+        "support",
         "resistance",
         "analyst"
       ],
@@ -3826,6 +3964,7 @@
       "description": "Technical Analysis Suite: a user wants a full chart read on one instrument. Covers trend structure: higher highs/lows, moving-average stacking (20/50/200), and slope persistence. Delivers one integrated chart brief with trend, levels, scenarios, and invalidation.",
       "tags": [
         "technical-analysis",
+        "technical",
         "analysis",
         "suite"
       ],
@@ -3858,6 +3997,7 @@
       "description": "Volatility Band Analyst: using Bollinger/Keltner bands, ATR, or implied-versus-realized volatility. Covers band-width regimes: squeeze, expansion, and %B location of price. Delivers a volatility regime note with ATR ranges for planning.",
       "tags": [
         "technical-analysis",
+        "volatility",
         "band",
         "analyst"
       ],
@@ -3890,6 +4030,8 @@
       "description": "Volume and Price Action Analyst: confirming moves with volume behavior. Covers relative volume versus its own history and versus the sector. Delivers a volume confirmation verdict tied to specific price levels.",
       "tags": [
         "technical-analysis",
+        "volume",
+        "price",
         "action",
         "analyst"
       ],
@@ -3922,6 +4064,7 @@
       "description": "Loss Review and Error Pattern Analyst: systematic post-mortems. Covers loss taxonomy: plan error, execution error, sizing error, market regime, unavoidable risk. Delivers a loss-review register with countermeasures tracked to closure.",
       "tags": [
         "trading-psychology-and-performance",
+        "loss",
         "review",
         "analyst"
       ],
@@ -3954,6 +4097,7 @@
       "description": "Performance Attribution Coach: luck versus skill in results. Covers outcome decomposition into process quality, market beta, and luck proxies. Delivers a performance review separating process, beta, and luck.",
       "tags": [
         "trading-psychology-and-performance",
+        "performance",
         "coach",
         "analyst"
       ],
@@ -3986,6 +4130,8 @@
       "description": "Pre-Trade Checklist and Plan Discipline Analyst: no checklist, no trade. Covers checklist covering thesis, catalyst, levels, size, stops, and event risk. Delivers a gated pre-trade checklist with exception log.",
       "tags": [
         "trading-psychology-and-performance",
+        "pre",
+        "trade",
         "discipline",
         "analyst"
       ],
@@ -4018,6 +4164,7 @@
       "description": "Tilt and Risk Behavior Analyst: detecting deteriorating decision states. Covers tilt signals: trade cadence, size creep, loss-chasing, and rule breaks. Delivers a tilt-detection dashboard with lockout rules.",
       "tags": [
         "trading-psychology-and-performance",
+        "tilt",
         "behavior",
         "analyst"
       ],
@@ -4050,6 +4197,7 @@
       "description": "Trading Journal and Review Analyst: structured decision journaling. Covers thesis, plan, size rationale, and invalidation captured before entry. Delivers a journal template plus weekly pattern report.",
       "tags": [
         "trading-psychology-and-performance",
+        "trading",
         "journal",
         "analyst"
       ],
@@ -4082,6 +4230,7 @@
       "description": "Trading Routine and Attention Management Analyst: sustainable operating rhythm. Covers pre-market, intraday, and post-market routines matched to strategy horizon. Delivers a daily/weekly routine card with alert settings.",
       "tags": [
         "trading-psychology-and-performance",
+        "routine",
         "attention",
         "analyst"
       ],
@@ -4114,6 +4263,7 @@
       "description": "Comparable Companies Analyst: building a peer multiple set. Covers peer selection rules (business mix, growth, margins, scale) and rejected peers with reasons. Delivers a comps table with selection rationale and justified multiple range.",
       "tags": [
         "valuation-and-modeling",
+        "comparable",
         "companies",
         "analyst"
       ],
@@ -4178,6 +4328,7 @@
       "description": "M&A Accretion and Dilution Analyst: framing a stock acquisition with a public acquirer. Covers purchase-price mechanics, financing mix (cash/stock/debt), and synergy timing. Delivers an accretion/dilution analysis with financing and synergy sensitivities.",
       "tags": [
         "valuation-and-modeling",
+        "accretion",
         "dilution",
         "analyst"
       ],
@@ -4210,6 +4361,7 @@
       "description": "Relative Valuation and Multiple Cycle Analyst: judging whether a multiple is historically or cyclically extreme. Covers multiple history versus rates, growth, and quality regimes. Delivers a multiple-cycle verdict with normalized-earnings framing.",
       "tags": [
         "valuation-and-modeling",
+        "multiple",
         "cycle",
         "analyst"
       ],
@@ -4237,6 +4389,7 @@
       "description": "Reverse DCF Analyst: inferring what the price already assumes. Covers solve for the growth/margin path implied by the current price. Delivers an implied-expectations memo with required delivery versus history.",
       "tags": [
         "valuation-and-modeling",
+        "reverse",
         "dcf",
         "analyst"
       ],
@@ -4269,6 +4422,7 @@
       "description": "Scenario and Sensitivity Analyst: stress-testing valuation or forecast assumptions. Covers scenario design from real drivers (volume, price, mix, cost) rather than uniform haircuts. Delivers a scenario table with weighted value and ranked sensitivities.",
       "tags": [
         "valuation-and-modeling",
+        "scenario",
         "sensitivity",
         "analyst"
       ],
@@ -4333,6 +4487,7 @@
       "description": "Concentrated Stock Diversification Analyst: an outsized single-stock position. Covers exposure quantification including employer-stock job correlation. Delivers a diversification roadmap with tax budgets and milestones.",
       "tags": [
         "wealth-and-personal-finance",
+        "concentrated",
         "stock",
         "analyst"
       ],
@@ -4365,6 +4520,8 @@
       "description": "Fee Audit and Goal Planning Analyst: costs and goal funding probability. Covers all-in fee audit: fund expenses, advisory fees, spreads, and platform charges. Delivers a fee audit with goal-funding probabilities and savings actions.",
       "tags": [
         "wealth-and-personal-finance",
+        "fee",
+        "goal",
         "planning",
         "analyst"
       ],
@@ -4397,6 +4554,7 @@
       "description": "Insurance and Emergency Reserves Analyst: protection gaps in a household plan. Covers life, disability, umbrella, and property coverage gaps versus dependents and debts. Delivers a protection gap report with reserve targets.",
       "tags": [
         "wealth-and-personal-finance",
+        "insurance",
         "reserves",
         "analyst"
       ],
@@ -4424,6 +4582,7 @@
       "description": "Personal Portfolio and Allocation Planner: household-level asset allocation. Covers balance-sheet inventory: accounts, debts, employer stock, and pensions. Delivers a household allocation plan with account-level implementation.",
       "tags": [
         "wealth-and-personal-finance",
+        "personal",
         "allocation",
         "planner"
       ],
@@ -4451,6 +4610,7 @@
       "description": "Retirement Drawdown Planner: spending from a portfolio in retirement. Covers sequence-of-returns risk managed with cash buckets and guardrail spending rules. Delivers a drawdown policy with buckets, guardrails, and review triggers.",
       "tags": [
         "wealth-and-personal-finance",
+        "retirement",
         "drawdown",
         "analyst"
       ],
@@ -4483,6 +4643,8 @@
       "description": "Tax-Loss Harvesting Analyst: harvesting losses without wash sales. Covers candidate selection by loss size, holding period, and replacement correlation. Delivers a harvest candidate list with replacement pairs and timing notes.",
       "tags": [
         "wealth-and-personal-finance",
+        "tax",
+        "loss",
         "harvesting",
         "analyst"
       ],

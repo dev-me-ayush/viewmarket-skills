@@ -2,7 +2,7 @@
 name: personal-allocation-planner
 description: "Personal Portfolio and Allocation Planner: household-level asset allocation. Covers balance-sheet inventory: accounts, debts, employer stock, and pensions. Delivers a household allocation plan with account-level implementation."
 domain: Wealth & Personal Finance
-tags: wealth-and-personal-finance, allocation, planner
+tags: wealth-and-personal-finance, personal, allocation, planner
 ---
 
 # Personal Portfolio and Allocation Planner
@@ -18,23 +18,35 @@ that previously existed for this job into one workflow:
 - Goal-based allocation with horizon and spending needs per goal.
 - Tax location of assets across taxable and sheltered accounts.
 - Rebalancing bands coordinated with contributions and withdrawals.
+- Household-specific constraints (employer stock rules, residency, account types) confirmed first.
+- Review triggers tied to life events, not only calendar dates.
+
+## Example Request
+
+> "Household-level asset allocation."
+
+Expected deliverable: a household allocation plan with account-level implementation.
 
 ## Inputs Required
 
-- The decision to be made, the horizon, and the instrument universe.
-- Point-in-time data with source and as-of timestamp (state the cutoff explicitly).
-- Current positions, constraints, and risk limits when they exist.
-- The user's stated assumptions; never invent live prices, fills, or fundamentals.
+- Complete balance sheet including debts, pensions, and employer plans.
+- Account statements with cost basis and fee disclosures.
+- Goals with horizons and required spending amounts.
+- Evidence for: balance-sheet inventory: accounts, debts, employer stock, and pensions.
+- Evidence for: goal-based allocation with horizon and spending needs per goal.
+- Current positions, constraints, and risk limits when they exist; never invent live prices, fills, or fundamentals.
 
 ## Workflow
 
 1. Confirm the question, horizon, and decision this skill supports. List missing inputs instead of assuming them (Wealth & Personal Finance).
-2. Balance-sheet inventory: accounts, debts, employer stock, and pensions. Record the evidence, the implication, and what would change the conclusion.
-3. Goal-based allocation with horizon and spending needs per goal. Record the evidence, the implication, and what would change the conclusion.
-4. Tax location of assets across taxable and sheltered accounts. Record the evidence, the implication, and what would change the conclusion.
-5. Rebalancing bands coordinated with contributions and withdrawals. Record the evidence, the implication, and what would change the conclusion.
-6. Cross-check the result against asset allocation copied without the household's liabilities and tax harvesting that triggers wash sales before presenting it.
-7. Deliver: a household allocation plan with account-level implementation. Flag stale data, assumptions, and unresolved gaps explicitly.
+2. Balance-sheet inventory: accounts, debts, employer stock, and pensions.
+3. Goal-based allocation with horizon and spending needs per goal.
+4. Tax location of assets across taxable and sheltered accounts.
+5. Rebalancing bands coordinated with contributions and withdrawals.
+6. Household-specific constraints (employer stock rules, residency, account types) confirmed first.
+7. Review triggers tied to life events, not only calendar dates.
+8. Cross-check the result against asset allocation copied without the household's liabilities and tax harvesting that triggers wash sales before presenting it. Record the evidence, the implication, and what would change the conclusion.
+9. Deliver: a household allocation plan with account-level implementation. Flag stale data, assumptions, and unresolved gaps explicitly.
 
 ## Decision Rules
 
@@ -46,24 +58,27 @@ that previously existed for this job into one workflow:
 
 ## Output Format
 
-A household allocation plan with account-level implementation. Include the
-inputs, data cutoff, key evidence, and unresolved gaps in every deliverable.
+A household allocation plan with account-level implementation. Include the inputs, data cutoff, key evidence, and
+unresolved gaps in every deliverable.
 
 ## Quality Checks
 
-- Recompute the headline result from a second angle (different window, source, or method).
-- Confirm units, currencies, adjustment methods, and timezones before presenting numbers.
+- Verify cost basis against custodian statements before harvesting or selling.
+- Confirm wash-sale windows across all household accounts including IRAs.
+- Recompute funding probabilities with conservative return assumptions.
+- Trace every fee figure to a fund or advisor disclosure.
 - Separate observed data, model output, and assumptions in the text.
 - If a required input is unavailable, say so and downgrade the conclusion instead of guessing.
 
 ## Failure Modes
 
-- Acting on a signal whose data window has already expired.
-- Treating a regime-specific pattern as universal.
-- Confusing a hedged, net, or adjusted figure with the gross number being quoted.
+- Allocations copied from templates that ignore the household's liabilities.
+- Harvesting that triggers wash sales in a spouse's or IRA account.
+- Retirement timing set without sequence-of-returns testing.
 
 ## Guardrails
 
 - This is research and decision support, not personalized investment advice.
 - Respect liquidity, position limits, borrow availability, and stated risk budgets.
 - For leveraged or binary outcomes, size for the adverse case first.
+- Household plans are educational frameworks; coordinate tax and legal steps with qualified professionals.

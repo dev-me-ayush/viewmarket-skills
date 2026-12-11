@@ -2,7 +2,7 @@
 name: rates-hedging-analyst
 description: "Rates Hedging Analyst: hedging rate risk with futures, swaps, or options. Covers DV01-matched hedge design including curve-point selection. Delivers a hedge ticket with ratios, residual risks, and maintenance rules."
 domain: FX & Rates
-tags: fx-and-rates, hedging, analyst
+tags: fx-and-rates, rates, hedging, analyst
 ---
 
 # Rates Hedging Analyst
@@ -18,23 +18,35 @@ that previously existed for this job into one workflow:
 - Swap-spread and cash-basis risks left unhedged by construction.
 - Hedge accounting/economic intent documented so effectiveness can be judged.
 - Roll, margin, and convexity adjustments over the hedge life.
+- Policy-meeting calendar and priced expectations before any directional call.
+- Liquidity and weekend-gap handling for the specific pair or curve point.
+
+## Example Request
+
+> "Hedging rate risk with futures, swaps, or options."
+
+Expected deliverable: a hedge ticket with ratios, residual risks, and maintenance rules.
 
 ## Inputs Required
 
-- The decision to be made, the horizon, and the instrument universe.
-- Point-in-time data with source and as-of timestamp (state the cutoff explicitly).
-- Current positions, constraints, and risk limits when they exist.
-- The user's stated assumptions; never invent live prices, fills, or fundamentals.
+- OIS/forward-implied policy path with timestamp.
+- Spot, forwards, and cross-currency basis by tenor.
+- Reserve, external-debt, and current-account data for EM pairs.
+- Evidence for: DV01-matched hedge design including curve-point selection.
+- Evidence for: swap-spread and cash-basis risks left unhedged by construction.
+- Current positions, constraints, and risk limits when they exist; never invent live prices, fills, or fundamentals.
 
 ## Workflow
 
 1. Confirm the question, horizon, and decision this skill supports. List missing inputs instead of assuming them (FX & Rates).
-2. DV01-matched hedge design including curve-point selection. Record the evidence, the implication, and what would change the conclusion.
-3. Swap-spread and cash-basis risks left unhedged by construction. Record the evidence, the implication, and what would change the conclusion.
-4. Hedge accounting/economic intent documented so effectiveness can be judged. Record the evidence, the implication, and what would change the conclusion.
-5. Roll, margin, and convexity adjustments over the hedge life. Record the evidence, the implication, and what would change the conclusion.
-6. Cross-check the result against carry judged without crash and funding risk and duration hedged with the wrong curve point before presenting it.
-7. Deliver: a hedge ticket with ratios, residual risks, and maintenance rules. Flag stale data, assumptions, and unresolved gaps explicitly.
+2. DV01-matched hedge design including curve-point selection.
+3. Swap-spread and cash-basis risks left unhedged by construction.
+4. Hedge accounting/economic intent documented so effectiveness can be judged.
+5. Roll, margin, and convexity adjustments over the hedge life.
+6. Policy-meeting calendar and priced expectations before any directional call.
+7. Liquidity and weekend-gap handling for the specific pair or curve point.
+8. Cross-check the result against carry judged without crash and funding risk and duration hedged with the wrong curve point before presenting it. Record the evidence, the implication, and what would change the conclusion.
+9. Deliver: a hedge ticket with ratios, residual risks, and maintenance rules. Flag stale data, assumptions, and unresolved gaps explicitly.
 
 ## Decision Rules
 
@@ -46,24 +58,27 @@ that previously existed for this job into one workflow:
 
 ## Output Format
 
-A hedge ticket with ratios, residual risks, and maintenance rules. Include the
-inputs, data cutoff, key evidence, and unresolved gaps in every deliverable.
+A hedge ticket with ratios, residual risks, and maintenance rules. Include the inputs, data cutoff, key evidence, and
+unresolved gaps in every deliverable.
 
 ## Quality Checks
 
-- Recompute the headline result from a second angle (different window, source, or method).
-- Confirm units, currencies, adjustment methods, and timezones before presenting numbers.
+- Net the carry after hedging costs and realistic spreads.
+- Verify DV01 signs and curve-point mapping on hedge tickets.
+- Compare the view with options-implied distributions where liquid.
+- Recheck levels after fixing timestamps and holiday calendars.
 - Separate observed data, model output, and assumptions in the text.
 - If a required input is unavailable, say so and downgrade the conclusion instead of guessing.
 
 ## Failure Modes
 
-- Acting on a signal whose data window has already expired.
-- Treating a regime-specific pattern as universal.
-- Confusing a hedged, net, or adjusted figure with the gross number being quoted.
+- High carry collected through a funding squeeze.
+- Duration hedged at the wrong curve point, leaving curve risk live.
+- EM positions sized with G10 liquidity assumptions.
 
 ## Guardrails
 
 - This is research and decision support, not personalized investment advice.
 - Respect liquidity, position limits, borrow availability, and stated risk budgets.
 - For leveraged or binary outcomes, size for the adverse case first.
+- Quote the tenor and timestamp on every rate, basis, and forward figure.

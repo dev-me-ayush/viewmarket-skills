@@ -2,7 +2,7 @@
 name: cross-currency-basis-analyst
 description: "Cross-Currency Basis and Funding Analyst: dollar funding conditions. Covers cross-currency basis by pair and tenor as a funding-stress gauge. Delivers a funding-conditions note with tradable basis levels."
 domain: FX & Rates
-tags: fx-and-rates, basis, analyst
+tags: fx-and-rates, cross, currency, basis, analyst
 ---
 
 # Cross-Currency Basis and Funding Analyst
@@ -18,23 +18,35 @@ that previously existed for this job into one workflow:
 - Quarter-end and year-end dislocation patterns.
 - Funding alternatives and their all-in cost comparison.
 - Implications for carry and hedged foreign-bond returns.
+- Policy-meeting calendar and priced expectations before any directional call.
+- Liquidity and weekend-gap handling for the specific pair or curve point.
+
+## Example Request
+
+> "Dollar funding conditions."
+
+Expected deliverable: a funding-conditions note with tradable basis levels.
 
 ## Inputs Required
 
-- The decision to be made, the horizon, and the instrument universe.
-- Point-in-time data with source and as-of timestamp (state the cutoff explicitly).
-- Current positions, constraints, and risk limits when they exist.
-- The user's stated assumptions; never invent live prices, fills, or fundamentals.
+- OIS/forward-implied policy path with timestamp.
+- Spot, forwards, and cross-currency basis by tenor.
+- Reserve, external-debt, and current-account data for EM pairs.
+- Evidence for: cross-currency basis by pair and tenor as a funding-stress gauge.
+- Evidence for: quarter-end and year-end dislocation patterns.
+- Current positions, constraints, and risk limits when they exist; never invent live prices, fills, or fundamentals.
 
 ## Workflow
 
 1. Confirm the question, horizon, and decision this skill supports. List missing inputs instead of assuming them (FX & Rates).
-2. Cross-currency basis by pair and tenor as a funding-stress gauge. Record the evidence, the implication, and what would change the conclusion.
-3. Quarter-end and year-end dislocation patterns. Record the evidence, the implication, and what would change the conclusion.
-4. Funding alternatives and their all-in cost comparison. Record the evidence, the implication, and what would change the conclusion.
-5. Implications for carry and hedged foreign-bond returns. Record the evidence, the implication, and what would change the conclusion.
-6. Cross-check the result against carry judged without crash and funding risk and duration hedged with the wrong curve point before presenting it.
-7. Deliver: a funding-conditions note with tradable basis levels. Flag stale data, assumptions, and unresolved gaps explicitly.
+2. Cross-currency basis by pair and tenor as a funding-stress gauge.
+3. Quarter-end and year-end dislocation patterns.
+4. Funding alternatives and their all-in cost comparison.
+5. Implications for carry and hedged foreign-bond returns.
+6. Policy-meeting calendar and priced expectations before any directional call.
+7. Liquidity and weekend-gap handling for the specific pair or curve point.
+8. Cross-check the result against carry judged without crash and funding risk and duration hedged with the wrong curve point before presenting it. Record the evidence, the implication, and what would change the conclusion.
+9. Deliver: a funding-conditions note with tradable basis levels. Flag stale data, assumptions, and unresolved gaps explicitly.
 
 ## Decision Rules
 
@@ -46,24 +58,27 @@ that previously existed for this job into one workflow:
 
 ## Output Format
 
-A funding-conditions note with tradable basis levels. Include the
-inputs, data cutoff, key evidence, and unresolved gaps in every deliverable.
+A funding-conditions note with tradable basis levels. Include the inputs, data cutoff, key evidence, and
+unresolved gaps in every deliverable.
 
 ## Quality Checks
 
-- Recompute the headline result from a second angle (different window, source, or method).
-- Confirm units, currencies, adjustment methods, and timezones before presenting numbers.
+- Net the carry after hedging costs and realistic spreads.
+- Verify DV01 signs and curve-point mapping on hedge tickets.
+- Compare the view with options-implied distributions where liquid.
+- Recheck levels after fixing timestamps and holiday calendars.
 - Separate observed data, model output, and assumptions in the text.
 - If a required input is unavailable, say so and downgrade the conclusion instead of guessing.
 
 ## Failure Modes
 
-- Acting on a signal whose data window has already expired.
-- Treating a regime-specific pattern as universal.
-- Confusing a hedged, net, or adjusted figure with the gross number being quoted.
+- High carry collected through a funding squeeze.
+- Duration hedged at the wrong curve point, leaving curve risk live.
+- EM positions sized with G10 liquidity assumptions.
 
 ## Guardrails
 
 - This is research and decision support, not personalized investment advice.
 - Respect liquidity, position limits, borrow availability, and stated risk budgets.
 - For leveraged or binary outcomes, size for the adverse case first.
+- Quote the tenor and timestamp on every rate, basis, and forward figure.

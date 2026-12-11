@@ -2,7 +2,7 @@
 name: reverse-dcf-analyst
 description: "Reverse DCF Analyst: inferring what the price already assumes. Covers solve for the growth/margin path implied by the current price. Delivers an implied-expectations memo with required delivery versus history."
 domain: Valuation & Modeling
-tags: valuation-and-modeling, dcf, analyst
+tags: valuation-and-modeling, reverse, dcf, analyst
 ---
 
 # Reverse DCF Analyst
@@ -18,23 +18,35 @@ that previously existed for this job into one workflow:
 - Compare implied assumptions with history and peer delivery.
 - Probability framing: how much good news is required to justify the price.
 - Margin-of-safety statement versus the base case.
+- A plain-language bridge from the current price to the value range.
+- The two assumptions to monitor after publication, with review triggers.
+
+## Example Request
+
+> "Inferring what the price already assumes."
+
+Expected deliverable: an implied-expectations memo with required delivery versus history.
 
 ## Inputs Required
 
-- The decision to be made, the horizon, and the instrument universe.
-- Point-in-time data with source and as-of timestamp (state the cutoff explicitly).
-- Current positions, constraints, and risk limits when they exist.
-- The user's stated assumptions; never invent live prices, fills, or fundamentals.
+- Three to five years of statements plus current balance-sheet bridge items.
+- Peer financials on the same basis and period.
+- Discount-rate inputs (risk-free, beta, capital structure) with sources.
+- Evidence for: solve for the growth/margin path implied by the current price.
+- Evidence for: compare implied assumptions with history and peer delivery.
+- Current positions, constraints, and risk limits when they exist; never invent live prices, fills, or fundamentals.
 
 ## Workflow
 
 1. Confirm the question, horizon, and decision this skill supports. List missing inputs instead of assuming them (Valuation & Modeling).
-2. Solve for the growth/margin path implied by the current price. Record the evidence, the implication, and what would change the conclusion.
-3. Compare implied assumptions with history and peer delivery. Record the evidence, the implication, and what would change the conclusion.
-4. Probability framing: how much good news is required to justify the price. Record the evidence, the implication, and what would change the conclusion.
-5. Margin-of-safety statement versus the base case. Record the evidence, the implication, and what would change the conclusion.
-6. Cross-check the result against multiples compared across unlike business mixes and discount-rate assumptions smuggled in without sensitivity before presenting it.
-7. Deliver: an implied-expectations memo with required delivery versus history. Flag stale data, assumptions, and unresolved gaps explicitly.
+2. Solve for the growth/margin path implied by the current price.
+3. Compare implied assumptions with history and peer delivery.
+4. Probability framing: how much good news is required to justify the price.
+5. Margin-of-safety statement versus the base case.
+6. A plain-language bridge from the current price to the value range.
+7. The two assumptions to monitor after publication, with review triggers.
+8. Cross-check the result against multiples compared across unlike business mixes and discount-rate assumptions smuggled in without sensitivity before presenting it. Record the evidence, the implication, and what would change the conclusion.
+9. Deliver: an implied-expectations memo with required delivery versus history. Flag stale data, assumptions, and unresolved gaps explicitly.
 
 ## Decision Rules
 
@@ -46,24 +58,27 @@ that previously existed for this job into one workflow:
 
 ## Output Format
 
-An implied-expectations memo with required delivery versus history. Include the
-inputs, data cutoff, key evidence, and unresolved gaps in every deliverable.
+An implied-expectations memo with required delivery versus history. Include the inputs, data cutoff, key evidence, and
+unresolved gaps in every deliverable.
 
 ## Quality Checks
 
-- Recompute the headline result from a second angle (different window, source, or method).
-- Confirm units, currencies, adjustment methods, and timezones before presenting numbers.
+- Sensitize the answer to each major assumption and rank the drivers.
+- Confirm enterprise value includes leases, pensions, and minorities.
+- Sanity-check terminal value share of total DCF value.
+- Compare implied growth against delivered history and peer delivery.
 - Separate observed data, model output, and assumptions in the text.
 - If a required input is unavailable, say so and downgrade the conclusion instead of guessing.
 
 ## Failure Modes
 
-- Acting on a signal whose data window has already expired.
-- Treating a regime-specific pattern as universal.
-- Confusing a hedged, net, or adjusted figure with the gross number being quoted.
+- Peak-cycle earnings capitalized at a growth multiple.
+- Terminal growth quietly doing most of the valuation work.
+- Peer multiples averaged across unlike business mixes.
 
 ## Guardrails
 
 - This is research and decision support, not personalized investment advice.
 - Respect liquidity, position limits, borrow availability, and stated risk budgets.
 - For leveraged or binary outcomes, size for the adverse case first.
+- A value range without its assumptions and sensitivities is not a deliverable.

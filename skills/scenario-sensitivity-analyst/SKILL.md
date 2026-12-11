@@ -2,7 +2,7 @@
 name: scenario-sensitivity-analyst
 description: "Scenario and Sensitivity Analyst: stress-testing valuation or forecast assumptions. Covers scenario design from real drivers (volume, price, mix, cost) rather than uniform haircuts. Delivers a scenario table with weighted value and ranked sensitivities."
 domain: Valuation & Modeling
-tags: valuation-and-modeling, sensitivity, analyst
+tags: valuation-and-modeling, scenario, sensitivity, analyst
 ---
 
 # Scenario and Sensitivity Analyst
@@ -18,23 +18,35 @@ that previously existed for this job into one workflow:
 - Probability weights justified by evidence, with expected-value math shown.
 - Tornado-style ranking of which assumptions actually move the answer.
 - Pre-mortem: how the base case fails.
+- A plain-language bridge from the current price to the value range.
+- The two assumptions to monitor after publication, with review triggers.
+
+## Example Request
+
+> "Stress-testing valuation or forecast assumptions."
+
+Expected deliverable: a scenario table with weighted value and ranked sensitivities.
 
 ## Inputs Required
 
-- The decision to be made, the horizon, and the instrument universe.
-- Point-in-time data with source and as-of timestamp (state the cutoff explicitly).
-- Current positions, constraints, and risk limits when they exist.
-- The user's stated assumptions; never invent live prices, fills, or fundamentals.
+- Three to five years of statements plus current balance-sheet bridge items.
+- Peer financials on the same basis and period.
+- Discount-rate inputs (risk-free, beta, capital structure) with sources.
+- Evidence for: scenario design from real drivers (volume, price, mix, cost) rather than uniform haircuts.
+- Evidence for: probability weights justified by evidence, with expected-value math shown.
+- Current positions, constraints, and risk limits when they exist; never invent live prices, fills, or fundamentals.
 
 ## Workflow
 
 1. Confirm the question, horizon, and decision this skill supports. List missing inputs instead of assuming them (Valuation & Modeling).
-2. Scenario design from real drivers (volume, price, mix, cost) rather than uniform haircuts. Record the evidence, the implication, and what would change the conclusion.
-3. Probability weights justified by evidence, with expected-value math shown. Record the evidence, the implication, and what would change the conclusion.
-4. Tornado-style ranking of which assumptions actually move the answer. Record the evidence, the implication, and what would change the conclusion.
-5. Pre-mortem: how the base case fails. Record the evidence, the implication, and what would change the conclusion.
-6. Cross-check the result against multiples compared across unlike business mixes and discount-rate assumptions smuggled in without sensitivity before presenting it.
-7. Deliver: a scenario table with weighted value and ranked sensitivities. Flag stale data, assumptions, and unresolved gaps explicitly.
+2. Scenario design from real drivers (volume, price, mix, cost) rather than uniform haircuts.
+3. Probability weights justified by evidence, with expected-value math shown.
+4. Tornado-style ranking of which assumptions actually move the answer.
+5. Pre-mortem: how the base case fails.
+6. A plain-language bridge from the current price to the value range.
+7. The two assumptions to monitor after publication, with review triggers.
+8. Cross-check the result against multiples compared across unlike business mixes and discount-rate assumptions smuggled in without sensitivity before presenting it. Record the evidence, the implication, and what would change the conclusion.
+9. Deliver: a scenario table with weighted value and ranked sensitivities. Flag stale data, assumptions, and unresolved gaps explicitly.
 
 ## Decision Rules
 
@@ -46,24 +58,27 @@ that previously existed for this job into one workflow:
 
 ## Output Format
 
-A scenario table with weighted value and ranked sensitivities. Include the
-inputs, data cutoff, key evidence, and unresolved gaps in every deliverable.
+A scenario table with weighted value and ranked sensitivities. Include the inputs, data cutoff, key evidence, and
+unresolved gaps in every deliverable.
 
 ## Quality Checks
 
-- Recompute the headline result from a second angle (different window, source, or method).
-- Confirm units, currencies, adjustment methods, and timezones before presenting numbers.
+- Sensitize the answer to each major assumption and rank the drivers.
+- Confirm enterprise value includes leases, pensions, and minorities.
+- Sanity-check terminal value share of total DCF value.
+- Compare implied growth against delivered history and peer delivery.
 - Separate observed data, model output, and assumptions in the text.
 - If a required input is unavailable, say so and downgrade the conclusion instead of guessing.
 
 ## Failure Modes
 
-- Acting on a signal whose data window has already expired.
-- Treating a regime-specific pattern as universal.
-- Confusing a hedged, net, or adjusted figure with the gross number being quoted.
+- Peak-cycle earnings capitalized at a growth multiple.
+- Terminal growth quietly doing most of the valuation work.
+- Peer multiples averaged across unlike business mixes.
 
 ## Guardrails
 
 - This is research and decision support, not personalized investment advice.
 - Respect liquidity, position limits, borrow availability, and stated risk budgets.
 - For leveraged or binary outcomes, size for the adverse case first.
+- A value range without its assumptions and sensitivities is not a deliverable.
