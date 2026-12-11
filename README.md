@@ -2,7 +2,7 @@
 
 Official, portable agent skills for **ViewMarket** — designed to work across local coding agents (Claude Code, Cursor, Codex, Antigravity), terminal agents, and web-based AI chats (ChatGPT, Claude.ai).
 
-This repository contains **1569 skills** across **24 trading domains**. Every skill lives at `skills/<slug>/SKILL.md` and is registered in `skills.json` at the repo root.
+This repository contains **145 comprehensive skills** across **20 trading domains** (fewer than 10 per domain). Every skill is a complete workflow at `skills/<slug>/SKILL.md`, registered in `skills.json` at the repo root.
 
 ## Quick Install (CLI / Coding Agents)
 
@@ -24,30 +24,26 @@ mkdir -p .agents/skills/stock-scanner && curl -fsSL https://raw.githubuserconten
 
 | Domain | Skills |
 | --- | ---: |
-| Crypto & Digital Assets | 223 |
-| Valuation & Modeling | 149 |
-| Equities & Screening | 139 |
-| Brokerage & Order Management | 80 |
-| Fundamental Research | 77 |
-| Technical Analysis | 72 |
-| Execution & Market Microstructure | 70 |
-| Quant Research & Validation | 64 |
-| Event-Driven & Earnings Trading | 63 |
-| Backtesting & Strategy Validation | 55 |
-| Wealth, Retirement & Personal Finance | 51 |
-| Compliance, Tax & Regulation | 50 |
-| Derivatives & Options | 50 |
-| Futures & Commodities | 50 |
-| FX & Rates | 50 |
-| Macro & Regime Analysis | 50 |
-| Market Data & Integrations | 50 |
-| News, Sentiment & Alternative Data | 50 |
-| Portfolio Construction & Risk | 50 |
-| Quant Research & Factor Investing | 50 |
-| Trading Psychology & Journaling | 50 |
-| Trading Decisions | 19 |
-| Prediction Markets | 6 |
-| Portfolio & Risk | 1 |
+| Backtesting & Strategy Validation | 8 |
+| Compliance, Tax & Operations | 7 |
+| Crypto & Digital Assets | 9 |
+| Data, Brokerage & Account Operations | 8 |
+| Equities & Screening | 8 |
+| Event-Driven Trading | 7 |
+| Execution & Market Microstructure | 7 |
+| Fundamental Research | 8 |
+| Futures & Commodities | 7 |
+| FX & Rates | 7 |
+| Macro & Market Regimes | 7 |
+| News, Sentiment & Alternative Data | 7 |
+| Options & Derivatives | 8 |
+| Portfolio Construction & Risk | 8 |
+| Prediction Markets | 4 |
+| Quant Research & Factor Investing | 8 |
+| Technical Analysis | 8 |
+| Trading Psychology & Performance | 6 |
+| Valuation & Modeling | 7 |
+| Wealth & Personal Finance | 6 |
 
 The full list of slugs, descriptions, and tags is in `skills.json`.
 
@@ -59,4 +55,4 @@ The full list of slugs, descriptions, and tags is in `skills.json`.
 
 ## Attribution
 
-566 skills in this repository were imported from public upstream repositories listed in `ATTRIBUTION.md`. The remaining skills are original to ViewMarket or pre-existing page skills.
+Each curated skill consolidates research findings from public upstream repositories (see `ATTRIBUTION.md`). Bodies in this repository are original consolidated workflows.
